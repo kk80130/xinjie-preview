@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="开始信界旧物交易游戏。选择交易对手，轮流买卖，在回应中作出判断。">
+  <title>开始游戏 · 信界 / You&I</title>
+  <link rel="icon" href="assets/signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game-art.css">
+  <link rel="stylesheet" href="match.css">
+  <link rel="stylesheet" href="experience-shell.css">
+  <link rel="stylesheet" href="site-audio.css">
+</head>
+<body data-page="game">
+  <header class="site-header topbar"><a class="site-identity" href="index.html">信界<span lang="en">You&amp;I</span></a><a href="index.html">返回首页</a></header>
+  <main id="main-content">
+    <section id="home" data-view="home" data-mode="landing">
+      <div class="view session-stage" id="experience" hidden data-view="experience" aria-label="信界旧物交易游戏">
+        <section class="chat-stage" id="chatStage" aria-label="交易对话">
+          <header class="chat-header">
+            <button type="button" class="match-back" data-match-home aria-label="离开游戏，返回首页">←</button>
+            <div class="contact-avatar" aria-hidden="true">林</div>
+            <div class="contact-copy"><strong id="contactName">旧物交换群</strong><span id="contactStatus" role="status">选择交易对手</span></div>
+            <ol class="deal-dots" id="dealDots" aria-label="交易进度"></ol>
+          </header>
+          <div class="match-scoreboard" id="matchScoreboard" hidden></div>
+          <div class="stage-content" id="stageContent"></div>
+          <div class="stage-controls" id="stageControls"></div>
+        </section>
+      </div>
+    </section>
+    <noscript><p>游戏需要启用 JavaScript。<a href="index.html">返回首页</a></p></noscript>
+  </main>
+  <script src="game-site.js?v=c78aa78fd0b77f1f"></script>
+  
+  
+  
+  
+  
+  
+  
+</body>
+</html>

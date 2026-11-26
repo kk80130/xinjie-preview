@@ -1,0 +1,110 @@
+/* 信封承载进入动作，展开后采用页面自然滚动，不增加信纸内部滚动区。 */
+.designer-letter{padding:82px clamp(24px,6vw,96px) 96px;border-top:1px solid var(--line);background:var(--shell)}
+.letter-kicker{max-width:800px;margin:0 auto 36px;color:var(--muted);font-size:12px;letter-spacing:.12em}
+.letter-envelope{position:relative;max-width:800px;margin:0 auto}
+.envelope-toggle{position:relative;display:block;height:400px;list-style:none;cursor:pointer;isolation:isolate;outline-offset:8px}
+.envelope-toggle::-webkit-details-marker{display:none}
+.envelope-toggle::marker{content:""}
+.envelope-paper-edge{position:absolute;z-index:-1;inset:10px 20px 0;border:1px solid var(--line);background:var(--surface-strong);transform:translateY(-16px) rotate(-1deg);transition:transform 340ms cubic-bezier(.2,.7,.2,1)}
+.envelope-face{position:absolute;inset:0;background:#e4d9ca;border:1px solid var(--line-strong);box-shadow:0 12px 24px #2d292508}
+.envelope-seams{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--line-strong);stroke-width:1;opacity:.55}
+.envelope-flap{position:absolute;inset:0 0 auto;height:57%;transform-origin:50% 0;transition:transform 280ms cubic-bezier(.2,.7,.2,1),opacity 180ms}
+.envelope-flap svg{display:block;width:100%;height:100%;overflow:visible;fill:#eae1d5;stroke:var(--line-strong);stroke-width:1}
+.envelope-stamp{position:absolute;top:25px;right:25px;width:94px;height:64px;border:1px solid #b8aa9b88;background:#eee7dc;transform:rotate(6deg);transition:opacity 180ms}
+.envelope-stamp svg{width:100%;height:100%;stroke-width:.7}
+.envelope-recipient{position:absolute;top:52%;left:50%;width:80%;transform:translate(-50%,-50%);text-align:center;transition:opacity 160ms 160ms}
+.envelope-reading-title{position:absolute;top:50%;left:32px;transform:translateY(-50%);opacity:0;font:25px/1.5 var(--display-font);letter-spacing:.04em;transition:opacity 160ms}
+.envelope-to{display:block;margin-bottom:9px;color:var(--muted);font-size:12px}
+.envelope-title{display:block;font:42px/1.5 var(--display-font);letter-spacing:.08em}
+.envelope-sender{position:absolute;left:32px;bottom:28px;font-size:13px;line-height:1.8;transition:opacity 160ms}
+.envelope-sender>span{display:block;color:var(--muted);font:10px/2 var(--data-font);letter-spacing:.04em}
+.envelope-prompt{position:absolute;right:32px;bottom:25px;display:flex;align-items:center;gap:17px;min-height:44px;font-size:12px;color:var(--doubt)}
+.envelope-arrow{display:grid;place-items:center;width:32px;height:32px;border:1px solid #406a7455;border-radius:50%;font-size:17px;transition:transform 180ms cubic-bezier(.2,.7,.2,1)}
+.envelope-close-label{display:none}
+@media(hover:hover){.envelope-toggle:hover .envelope-paper-edge{transform:translateY(-21px) rotate(-1.4deg)}.envelope-toggle:hover .envelope-arrow{transform:translate(2px,-2px)}}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-toggle{height:108px}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-flap{transform:scaleY(-.12);opacity:0}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-paper-edge{transform:none;opacity:0}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) :is(.envelope-seams,.envelope-to,.envelope-stamp,.envelope-sender){visibility:hidden}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-recipient{opacity:0;transition-delay:0ms}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-reading-title{opacity:1;transition-delay:220ms}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-prompt{bottom:32px}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-open-label{display:none}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-close-label{display:inline}
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-arrow{transform:rotate(-45deg)}
+.letter-drawer{overflow:hidden;overflow:clip}
+.letter-content{position:relative;margin:12px 12px 0;padding:52px 52px 24px;background:var(--surface-strong);border:1px solid var(--line);box-shadow:0 6px 16px #2d292505}
+.letter-body{font-size:16px;line-height:2.1;letter-spacing:.025em}
+.letter-body p{margin:0 0 23px}
+.letter-body .letter-greeting{margin:0 0 32px;font:27px/1.8 var(--display-font);letter-spacing:0}
+.letter-signature{margin-top:36px}
+.letter-signature>span{font:30px/1.5 var(--display-font);letter-spacing:.12em}
+.letter-signature>p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+.letter-contact{margin-top:42px;padding-top:20px;border-top:1px solid var(--line-strong)}
+.letter-contact-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.letter-contact-heading h3{margin:0;font-size:15px;font-weight:600}
+.letter-contact-heading a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--muted);font-size:12px}
+.letter-contact-heading a:hover{color:var(--doubt)}
+.letter-contact-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:16px 0 0;padding:0;list-style:none}
+.letter-contact-item{min-width:0;padding:14px 0;border-top:1px solid var(--line)}
+.letter-contact-label{display:block;color:var(--muted);font-size:11px;letter-spacing:.06em}
+.letter-contact-value{display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+a.letter-contact-value:hover{color:var(--doubt);text-decoration:underline;text-underline-offset:4px}
+.letter-copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 0;border:0;background:none;color:var(--muted);font-size:12px}
+.letter-copy>span{display:inline-block;transition:transform 160ms cubic-bezier(.2,.7,.2,1)}
+.letter-copy:hover{color:var(--doubt)}
+.letter-copy:hover>span{transform:translateX(3px)}
+.letter-wechat{display:flex;align-items:center;gap:24px;margin:20px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.letter-wechat img{flex:none;width:224px;height:auto;background:#fff}
+.letter-wechat figcaption{display:grid;gap:9px;font-size:13px;line-height:1.8}
+.letter-wechat strong{font-weight:500}
+.letter-wechat figcaption>span{color:var(--muted);font-size:11px}
+.letter-copy-status{min-height:22px;margin:16px 0 0;color:var(--doubt);font-size:12px;line-height:1.8}
+.letter-bottom-close{display:flex;align-items:center;justify-content:center;gap:16px;min-height:48px;width:100%;margin:14px 0 0;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font-size:12px}
+.letter-bottom-close:hover{color:var(--doubt)}
+.letter-envelope .envelope-reading-title{max-width:calc(100% - 190px)}
+@media(max-width:900px){.designer-letter{padding:72px 32px 80px}.envelope-toggle{height:350px}.letter-content{padding:42px 38px 22px}.letter-body{font-size:15px}}
+@media(max-width:600px){
+  .designer-letter{padding:52px 24px 48px}
+  .letter-kicker{margin-bottom:28px;font-size:11px}
+  .envelope-toggle{height:248px}
+  .envelope-title{font-size:31px}
+  .envelope-stamp{top:17px;right:17px;width:66px;height:46px}
+  .envelope-sender{left:19px;bottom:18px;font-size:11px}
+  .envelope-sender>span{font-size:8px}
+  .envelope-prompt{right:18px;bottom:16px;gap:9px;font-size:11px}
+  .envelope-arrow{width:28px;height:28px;font-size:15px}
+  .envelope-recipient{top:49%}
+  .envelope-to{font-size:10px;margin-bottom:3px}
+  .envelope-paper-edge{inset:10px 12px 0;transform:translateY(-16px) rotate(-1deg)}
+  .envelope-reading-title{left:20px;font-size:23px}
+  .letter-envelope .envelope-reading-title{max-width:calc(100% - 128px)}
+  .letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-toggle{height:94px}
+  .letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-prompt{bottom:25px}
+  .letter-content{margin:10px 0 0;padding:28px 21px 18px}
+  .letter-body{font-size:15px;line-height:2}
+  .letter-body .letter-greeting{font-size:22px;margin-bottom:24px}
+  .letter-body p{margin-bottom:20px}
+  .letter-signature{margin-top:28px}
+  .letter-contact{margin-top:32px}
+  .letter-contact-list{grid-template-columns:1fr}
+  .letter-contact-heading a{gap:6px;font-size:11px}
+  .letter-contact-value{font-size:13px}
+  .letter-wechat{gap:17px;align-items:flex-start;flex-direction:column}
+  .letter-wechat img{width:min(224px,100%);align-self:center}
+  .letter-wechat figcaption{align-self:center;text-align:center;gap:3px}
+  .letter-copy-status{font-size:11px}
+}
+@media(max-width:360px){
+  .envelope-title{font-size:28px}
+  .envelope-prompt{gap:7px}
+  .envelope-sender{left:16px}
+  .envelope-sender>span{max-width:90px}
+  .envelope-reading-title{left:16px;font-size:21px}
+  .letter-content{padding-right:18px;padding-left:18px}
+  .letter-contact-heading{gap:7px}
+  .letter-contact-heading h3{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.designer-letter *{transition:none!important}}
+html.visual-paused .designer-letter *{transition:none!important}
+html.visual-paused .letter-copy>span{transform:none}

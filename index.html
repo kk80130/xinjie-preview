@@ -2,289 +2,155 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="xinjie-release" content="20261104-r2-complete-replacement">
-  <meta name="description" content="信界 / You&I：一场发生在旧物私聊里的信任游戏。了解交互设计，或进入网页原型试玩一局。">
-  <title>信界 / You&I · 旧物私聊信任游戏</title>
-  <link rel="stylesheet" href="assets/release-20261104-r2/styles.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/visual.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/story.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/route-cinematic.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/scroll-timeline.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/ink-reading.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/reading-design.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/narrative-scene.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/interaction-motion.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/modules-design.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/records-design.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/detail-explorer.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/progress-rail.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/art-direction.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/game-art.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/chapter-art.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/match.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/site-audio.css">
-  <link rel="stylesheet" href="assets/release-20261104-r2/reading-composition.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="信界 / You&I，一场关于信任的旧物交易。和电脑轮流买卖，在对话与选择中判断对方。">
+  <meta property="og:title" content="信界 / You&I">
+  <meta property="og:description" content="一场关于信任的旧物交易。">
+  <meta property="og:type" content="website">
+  <title>信界 / You&I</title>
+  <link rel="icon" href="assets/signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="experience-shell.css">
+  <link rel="stylesheet" href="home-showcase.css">
+  <link rel="stylesheet" href="home-evidence.css">
+  <link rel="stylesheet" href="home-letter.css">
+  <link rel="stylesheet" href="site-audio.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <div class="intro-overlay" id="introOverlay" hidden role="dialog" aria-modal="true" aria-label="双向吸引开场动画">
-    <div class="intro-overlay-label"><span>信界 / YOU &amp; I</span><span>双向吸引 · 隐藏意图</span></div>
-    <button id="introOverlaySkip" type="button">跳过开场 <span aria-hidden="true">↗</span></button>
-  </div>
-
-  <header class="topbar">
-    <button class="brand" type="button" data-view-target="home" aria-label="信界 · 返回首页">
-      <span class="brand-mark" aria-hidden="true">UI</span>
-      <span class="brand-copy">
-        <strong>信界 / You&amp;I</strong>
-        <small>旧物私聊里的信任游戏</small>
-      </span>
-    </button>
-
-    <nav class="primary-nav" aria-label="项目视图">
-      <button class="nav-button is-active" type="button" data-view-target="home" aria-current="page">首页</button>
-      <button class="nav-button" type="button" data-view-target="research">研究命题</button>
-      <button class="nav-button" type="button" data-view-target="system">视觉系统</button>
-      <button class="nav-button" type="button" data-view-target="motion">动画设计</button>
-      <button class="nav-button" type="button" data-view-target="flow">交互流程</button>
-      <button class="nav-button" type="button" data-view-target="deliverables">体验反馈</button>
-    </nav>
-
+  <header class="site-header">
+    <a class="site-identity" href="index.html" aria-label="信界首页">信界<span lang="en">You&amp;I</span></a>
+    <nav aria-label="主导航"><a href="index.html" aria-current="page">视觉首页</a><a href="about.html">设计说明 <span aria-hidden="true">↗</span></a></nav>
   </header>
-
-  <main id="main-content">
-    <section class="view" id="home" data-view="home" data-mode="landing" aria-labelledby="home-title">
-      <section class="attraction-hero" aria-label="双向吸引的交互几何主视觉">
-        <canvas id="relationCanvas" aria-hidden="true"></canvas>
-        <div class="hero-grain" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <p class="hero-kicker">YOU &amp; I / 界面即行动</p>
-          <h1 id="home-title" class="hero-title-cn" aria-label="信界"><span>信</span><span>界</span></h1>
-          <p class="hero-statement">越是靠近，<br>越难看清。</p>
-          <p class="hero-description">旧物交换群里，轮流当卖家，在私聊中试探。</p>
-          <div class="hero-actions">
-            <button class="hero-enter" type="button" data-prepare-match aria-label="进入对局"><span>进入对局</span></button>
-          </div>
-        </div>
-        <div class="hero-caption"><span>双向吸引 / 隐藏意图</span><p>移动指针，牵动彼此。</p></div>
-        <div class="intro-controls"><button id="introReplay" type="button">重播开场</button></div>
-        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">暂停动画</button>
-    <section class="view session-stage" id="experience" hidden data-view="experience" aria-labelledby="experience-title">
-      <h1 class="sr-only" id="experience-title">信界 · 旧物私聊</h1>
-      <section class="chat-stage" id="chatStage" aria-live="off">
-        <header class="chat-header">
-          <button type="button" class="match-back" data-match-home aria-label="返回首页">←</button>
-          <div class="contact-avatar" aria-hidden="true">林</div>
-          <div class="contact-copy">
-            <strong id="contactName">旧物交换群</strong>
-            <span id="contactStatus">选一个人，开始聊</span>
-          </div>
-          <ol class="deal-dots" id="dealDots" aria-label="交易进度"></ol>
-        </header>
-        <div class="match-scoreboard" id="matchScoreboard" hidden></div>
-        <div class="stage-content" id="stageContent"></div>
-        <div class="stage-controls" id="stageControls"></div>
-      </section>
-    </section>
-
-      </section>
-    </section>
-    <aside class="recording-disclosure" aria-label="匿名体验记录说明"><p>本预览版的体验记录和反馈仅保存在当前浏览器，不会发送给设计者。</p><button type="button" data-detail="metrics-method">记录说明 ↗</button></aside>
-    <div id="story" class="scroll-story" aria-label="毕业设计的连续叙事">
-      <svg class="story-route" aria-hidden="true" preserveAspectRatio="none">
-        <path id="storyRouteBase"></path><path id="storyRouteProgress"></path>
-        <g id="storyGuide"><ellipse rx="23" ry="23"></ellipse><circle r="7"></circle></g>
-      </svg>
-      <section class="view story-chapter" id="concept" data-view="concept" data-story-chapter aria-labelledby="concept-title">
-        <span class="story-anchor" aria-hidden="true"></span>
-        <div class="story-content narrative-content" data-temperature="warm">
-  <h2 class="story-title narrative-accessible-title" id="concept-title">从一句消息，到一次选择</h2>
-  <div class="narrative-stage">
-    <svg class="narrative-wire" aria-hidden="true" preserveAspectRatio="none"><path class="narrative-wire-path"></path></svg>
-
-    <div class="narrative-copy-stack">
-      <section class="narrative-copy" data-scene-copy="0" aria-label="第一幕：消息">
-        <div data-scene-step="0">
-          <p class="narrative-kicker">信界 / YOU &amp; I <span>01 / 消息</span></p>
-          <h3>一句话，<br>开始靠近。</h3>
-          <p class="narrative-description">在《信界》里，聊天就是对局。对方的意图，藏在一句话后面。</p>
-        </div>
-      </section>
-      <section class="narrative-copy" data-scene-copy="1" aria-label="第二幕：界面温度">
-        <div data-scene-step="3">
-          <p class="narrative-kicker">SAME WORDS <span>02 / 表情</span></p>
-          <h3>同一句话，<br>不止一种表情。</h3>
-          <p class="narrative-description">字句没有变，暖色与冷色却让距离看起来不同。</p>
-          <div class="narrative-temperature" role="group" aria-label="比较界面温度">
-            <button type="button" data-scene-temperature="warm" aria-pressed="true"><span aria-hidden="true"></span>暖一些</button>
-            <button type="button" data-scene-temperature="cool" aria-pressed="false"><span aria-hidden="true"></span>冷一些</button>
-          </div>
-        </div>
-      </section>
-      <section class="narrative-copy" data-scene-copy="2" aria-label="第三幕：选择">
-        <div data-scene-step="5">
-          <p class="narrative-kicker">YOUR RESPONSE <span>03 / 选择</span></p>
-          <h3>信任之后，<br>是一次选择。</h3>
-          <p class="narrative-description">一件旧物，一句描述。你会成交、要实拍，还是不买了？</p>
-        </div>
-      </section>
+  <main id="main-content" tabindex="-1">
+  <section class="home-hero" aria-label="信界双球主视觉">
+  <div class="landing">
+    <div class="landing-title"><h1>信界</h1></div>
+    <div class="relation-scene" data-relation-scene>
+      <canvas id="relationCanvas" role="img" aria-label="珊瑚与青灰色的两颗空心线框球，相互靠近、连接，各自旋转。"></canvas>
+      <span class="relation-label relation-you" lang="en" aria-hidden="true">YOU</span>
+      <span class="relation-label relation-i" lang="en" aria-hidden="true">I</span>
     </div>
-
-    <div class="narrative-phone" role="region" aria-label="聊天界面交互演示">
-      <div class="narrative-phone-status" aria-hidden="true"><span>对话片段 / INTERFACE</span><span class="narrative-phone-indicators">信界</span></div>
-      <header class="narrative-phone-header">
-        <span class="narrative-phone-back" aria-hidden="true">‹</span>
-        <span class="narrative-avatar" aria-hidden="true">林</span>
-        <div><strong>林谙</strong><small>对话中</small></div>
-        <span class="narrative-phone-more" aria-hidden="true">···</span>
-      </header>
-      <div class="narrative-chat">
-        <p class="narrative-chat-time">今天 09:41</p>
-        <div class="narrative-message narrative-message-first" data-scene-step="1"><span class="narrative-message-author">林谙</span><p>最近搬家，想把这台胶片相机转出去。</p></div>
-        <div class="narrative-message narrative-message-reply" data-scene-step="2"><span class="narrative-message-author">你</span><p>那就先聊聊。</p></div>
-        <div class="narrative-request" data-scene-step="4">
-          <div class="narrative-request-label"><span aria-hidden="true">↗</span><span>林谙向你发起请求</span></div>
-          <p class="narrative-request-amount"><strong>30</strong><span>枚游戏币 · 胶片相机 · 完好</span></p>
-          <p class="narrative-request-message">这件说是完好，你想先看实拍吗？</p>
-        </div>
-        <div class="narrative-choices" data-scene-step="6">
-          <div class="narrative-choice-buttons" role="group" aria-label="回应林谙挂出的旧物"><button type="button" data-scene-choice="accept" >成交</button><button type="button" data-scene-choice="check" >要实拍</button><button type="button" data-scene-choice="refuse" >不买了</button></div>
-          <output class="narrative-outcome" aria-live="polite">选择一种回应。</output>
-          <p class="narrative-demo-note">仅为交互演示，不影响对局。</p>
-        </div>
+    <div class="landing-actions"><a class="action-primary" href="game.html" data-game-entry>开始游戏 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="site-footer landing-footer"><a class="scroll-invitation" href="#game-demo">向下，看一场交易 <span aria-hidden="true">↓</span></a><div class="motion-controls"><button type="button" id="introReplay">观看开场</button><button type="button" id="motionToggle" aria-pressed="false">暂停动画</button></div></div>
+  </section>
+  <section class="product-story" id="game-demo" aria-labelledby="showcaseTitle">
+    <div class="showcase-stage">
+      <header class="showcase-heading"><p>旧物交换群 · 私聊</p><h2 id="showcaseTitle">先选一个人。</h2></header>
+      <div class="showcase-artifacts" id="showcaseArtifacts" aria-hidden="true"></div>
+      <div class="showcase-quote" aria-hidden="true"><div class="showcase-quote-person"><img id="showcasePortrait" src="assets/opponents-lin.webp" width="44" height="44" alt="" loading="lazy"><span id="showcaseSpeaker"></span></div><blockquote id="showcaseQuote"></blockquote></div>
+      <div class="showcase-phones" id="phoneDeck"><div class="demo-loading"><p>一场旧物交易，从一句私聊开始。</p></div></div>
+      <footer class="showcase-transport"><nav class="demo-people" aria-label="查看人物演示"><button type="button" data-demo-jump="lin">林谙</button><button type="button" data-demo-jump="cheng">程野</button><button type="button" data-demo-jump="xu">许默</button></nav><p id="showcaseCaption">向下滚动，观看游戏片段</p><button class="showcase-playback" id="showcasePlayback" type="button" aria-pressed="false">暂停演示 <span aria-hidden="true">Ⅱ</span></button><div class="showcase-progress" aria-hidden="true"><span></span></div></footer>
+    </div>
+  </section>
+  <section class="real-world" id="real-world" aria-labelledby="evidenceTitle">
+    <header class="evidence-header">
+      <p class="evidence-kicker">二手电商消费者调查</p>
+      <h2 id="evidenceTitle">二手交易中的<br>信誉与信息差</h2>
+      <p class="evidence-year"><span>艾媒咨询 · 2025 年 7 月</span><span>调查样本 N=594</span></p>
+    </header>
+    <figure class="evidence-priority" data-evidence-chart="reputation">
+      <figcaption><p class="evidence-perspective">线上交易 · 关注因素</p><h3>更看重<strong class="evidence-emphasis">卖家信誉度</strong></h3><p>在二手交易平台交易时，<br>选择此项的受访消费者占比。</p></figcaption>
+      <div class="evidence-priority-plot">
+        <p class="evidence-number"><span data-evidence-value="reputation">64.71</span><small>%</small></p>
+        <svg class="evidence-ruler" viewBox="0 0 1000 64" role="img" aria-labelledby="reputationChartTitle reputationChartDesc">
+          <title id="reputationChartTitle">卖家信誉度：64.71%</title><desc id="reputationChartDesc">以100%为完整刻度，高亮部分表示该题受访者中更看重卖家信誉度的比例。</desc>
+          <defs><pattern id="reputationTicks" width="10" height="64" patternUnits="userSpaceOnUse"><path d="M1 8V44" fill="none" stroke="var(--line-strong)" stroke-width="2"/></pattern><pattern id="reputationActiveTicks" width="10" height="64" patternUnits="userSpaceOnUse"><path d="M1 8V44" fill="none" stroke="var(--doubt)" stroke-width="2"/></pattern><clipPath id="reputationClip"><rect data-evidence-fill x="0" y="0" width="647.1" height="64"/></clipPath></defs>
+          <rect class="evidence-ruler-track" width="1000" height="64" fill="url(#reputationTicks)"/>
+          <rect class="evidence-ruler-fill" width="1000" height="64" fill="url(#reputationActiveTicks)" clip-path="url(#reputationClip)"/>
+          <path class="evidence-ruler-line" d="M0 54H1000"/>
+          <path class="evidence-ruler-marker" data-evidence-marker d="M647.1 0V57"/>
+        </svg>
+        <div class="evidence-ruler-labels" aria-hidden="true"><span>0</span><span>50</span><span>100%</span></div>
       </div>
-      <div class="narrative-phone-home" aria-hidden="true"></div>
-    </div>
-
-    <footer class="narrative-footer" data-scene-step="7"><span>接下来，换你进入对话。</span><div><button type="button" data-prepare-match>体验一局 <span aria-hidden="true">↗</span></button><button type="button" data-detail="question-risk">关于风险 <span aria-hidden="true">↗</span></button></div></footer>
-  </div>
-</div>
-      </section>
-      <section class="view story-chapter" id="research" data-view="research" data-story-chapter aria-labelledby="research-title">
-<span class="story-anchor" aria-hidden="true"></span>
-<div class="story-content module-designed module-research">
-<p class="story-eyebrow"><span class="chapter-index">02 / THE OTHER SIDE</span><span>研究命题</span></p>
-<h2 class="story-title" id="research-title">同一件旧物，<br>两边的信息不同。</h2>
-<p class="story-lead">你收到的是描述，真实成色还在对方手里。</p>
-<div class="story-plane object-study" data-revealed="false">
-<figure class="object-illustration"><svg class="camera-drawing" viewBox="0 0 320 220" role="img" aria-label="胶片相机的轮廓与待核对的边角"><ellipse cx="162" cy="126" rx="136" ry="65" fill="none" stroke="currentColor" opacity=".18" transform="rotate(-18 162 126)"/><path d="M55 82h52l13-22h72l15 22h57v103H55Z" fill="var(--object-paper, #f5eee3)" stroke="currentColor" stroke-width="2"/><path d="M57 103h207M75 91h26M215 92h24" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="159" cy="135" r="48" fill="var(--object-paper, #f5eee3)" stroke="currentColor" stroke-width="2"/><circle cx="159" cy="135" r="33" fill="none" stroke="currentColor" opacity=".55"/><circle cx="159" cy="135" r="23" fill="none" stroke="currentColor"/><path d="m142 120 30 30m-33-15h40m-20-20v40" stroke="currentColor" opacity=".2"/><path class="camera-scuff" d="m57 158 17 9m-18 1 11 5m182 3 14-10" fill="none" stroke="#cf765c" stroke-width="3" stroke-linecap="round"/><path d="M49 190h40m-20-9v18M248 62h29m-14-14v29" fill="none" stroke="currentColor" opacity=".3"/></svg><figcaption>胶片相机 <span>游戏案例</span></figcaption></figure>
-<div class="object-observation"><div class="object-description"><span class="module-caption">卖家描述</span><p>边角没掉漆，<br>快门测光正常。</p></div><div class="object-truth"><span class="module-caption">实际情况</span><p id="objectTruth" aria-live="polite">尚未核对<span aria-hidden="true"> · · ·</span></p></div><button class="object-reveal" type="button" data-object-reveal aria-pressed="false">看一眼实拍 <span aria-hidden="true">↗</span></button></div>
-<p class="object-study-note">局部示例，不计入对局。实际游戏中，核对也有代价。</p>
-</div>
-<details class="chapter-more"><summary>我们想研究什么</summary><div class="chapter-more-body">
-<div class="story-questions compact-questions" aria-label="展开研究问题"><button type="button" data-detail="question-trust"><span>01</span><span class="question-copy"><strong>界面会改变判断吗？</strong></span><span aria-hidden="true">↗</span></button><button type="button" data-detail="question-risk"><span>02</span><span class="question-copy"><strong>看过实拍之后呢？</strong></span><span aria-hidden="true">↗</span></button><button type="button" data-detail="question-cost"><span>03</span><span class="question-copy"><strong>有了投入，还愿意停下吗？</strong></span><span aria-hidden="true">↗</span></button></div>
-<div class="story-actions"><button class="story-link" type="button" data-detail="research-plan">查看测试方法 ↗</button></div><p class="module-note">这些是待验证的问题，尚无研究结论。</p></div></details>
-</div>
-      </section>
-      <section class="view story-chapter" id="system" data-view="system" data-story-chapter aria-labelledby="system-title">
-<span class="story-anchor" aria-hidden="true"></span>
-<div class="story-content module-designed module-system">
-<p class="story-eyebrow"><span class="chapter-index">03 / A LANGUAGE OF RELATION</span><span>视觉系统</span></p>
-<h2 class="story-title" id="system-title">同一句话，<br>换个样子呢？</h2>
-<p class="story-lead">内容不变，看看界面的距离如何变化。</p>
-<div class="story-plane visual-lab" id="visualLab" data-state="neutral">
-<div class="lab-preview"><div class="lab-contact"><span class="lab-avatar" aria-hidden="true">林</span><span>林谙<small>关于这台旧相机</small></span><span class="lab-contact-orbit" aria-hidden="true">◎</span></div><div class="lab-conversation"><span class="lab-time">今天 09:41</span><p class="lab-bubble">最近搬家，想把这台胶片相机转出去。</p><p class="lab-reply">可以再看看细节吗？</p><span class="lab-connection" aria-hidden="true"><i></i><i></i></span></div><p class="lab-caption" id="labCaption" aria-live="polite">轮廓疏朗，彼此留一点距离。</p></div>
-<div class="lab-presets" aria-label="比较同一段对话的两种呈现"><button type="button" data-lab-state="neutral" aria-pressed="true">A · 留出距离</button><button type="button" data-lab-state="trust" aria-pressed="false">B · 轻轻靠近</button></div>
-<p class="evidence-note">哪一种让你更愿意继续聊？颜色不代表真实意图。</p>
-</div>
-<details class="system-details chapter-more"><summary>看看这套视觉语言</summary>
-<div class="visual-specimens" aria-label="视觉材料标本"><div><span class="module-caption">对话</span><p class="specimen-message">先听你说完。</p></div><div><span class="module-caption">行动</span><div class="specimen-word"><strong>提出核对</strong><small>让回应多一点依据</small></div></div><div><span class="module-caption">结果</span><div class="specimen-receipt"><strong>双方钱包</strong><small>逐单复盘描述与真实成色</small></div></div></div>
-<div class="lab-controls"><label for="labTrust">靠近程度 <output id="labTrustValue">25</output><input id="labTrust" type="range" min="0" max="100" value="25"></label><label for="labDoubt">轮廓张力 <output id="labDoubtValue">20</output><input id="labDoubt" type="range" min="0" max="100" value="20"></label></div>
-<div class="story-actions"><button class="story-link" type="button" data-detail="visual-point">点 · 主体 ↗</button><button class="story-link" type="button" data-detail="visual-line">线 · 关系 ↗</button><button class="story-link" type="button" data-detail="visual-plane">面 · 信息 ↗</button></div>
-</details>
-</div>
-      </section>
-      <section class="view story-chapter" id="motion" data-view="motion" data-story-chapter aria-labelledby="motion-title">
-<span class="story-anchor" aria-hidden="true"></span>
-<div class="story-content module-designed module-motion">
-<p class="story-eyebrow"><span class="chapter-index">04 / BEFORE · DURING · AFTER</span><span>动画设计</span></p>
-<h2 class="story-title" id="motion-title">靠近有准备，<br>离开有余韵。</h2>
-<p class="story-lead">先拉开，再靠近。看同一组双球怎样交代动作。</p>
-<div class="story-plane"><div class="motion-study"><canvas id="motionStudyCanvas" aria-label="双球局部动画演示"></canvas></div>
-<div class="motion-phases" aria-label="选择局部动画"><button type="button" data-motion-phase="growth" aria-pressed="true">线框生长</button><button type="button" data-motion-phase="anticipation" aria-pressed="false">蓄力牵引</button><button type="button" data-motion-phase="rebound" aria-pressed="false">重叠回弹</button><button type="button" data-motion-phase="settle" aria-pressed="false">弧线收束</button></div>
-<p class="motion-status" id="motionStatus" aria-live="polite">点选动作单独观看；暂停时保留静止姿势。</p></div>
-<details class="chapter-more"><summary>动作背后的设计</summary><div class="chapter-more-body"><div class="motion-poses" aria-label="动作设计的三个关键姿势">
-<div><span class="pose-symbol pose-before" aria-hidden="true"><i></i><i></i></span><strong>预备</strong><p>短暂拉开，让靠近有方向。</p></div>
-<div><span class="pose-symbol pose-during" aria-hidden="true"><i></i><i></i></span><strong>接触</strong><p>挤压与拉伸，保持体积感。</p></div>
-<div><span class="pose-symbol pose-after" aria-hidden="true"><i></i><i></i></span><strong>收束</strong><p>次要动作随后停下，内容留稳。</p></div>
-</div>
-<div class="story-actions"><button class="story-link" type="button" data-detail="animation-principles">十二条原则与交互规范 ↗</button><button class="story-link" type="button" id="replayWholeIntro">重播完整开场 ↗</button></div></div></details>
-</div>
-      </section>
-      <section class="view story-chapter" id="flow" data-view="flow" data-story-chapter aria-labelledby="flow-title">
-<span class="story-anchor" aria-hidden="true"></span>
-<div class="story-content module-designed module-flow">
-<p class="story-eyebrow"><span class="chapter-index">05 / YOUR MOVE</span><span>交互流程</span></p>
-<h2 class="story-title" id="flow-title">从一件旧物，<br>到一次决定。</h2>
-<p class="story-lead">你们轮流描述、判断，也轮流承担结果。</p>
-<div class="story-plane trade-path" aria-label="一单交易的四个步骤，点击查看详情">
-<button class="trade-step" type="button" data-detail="flow-stake"><span class="trade-symbol trade-symbol-object" aria-hidden="true"><i></i><i></i></span><span class="module-caption">01 / LIST</span><strong>选一件旧物</strong><small>三件里选一件</small></button>
-<button class="trade-step" type="button" data-detail="flow-contact"><span class="trade-symbol trade-symbol-message" aria-hidden="true"><i></i><i></i></span><span class="module-caption">02 / DESCRIBE</span><strong>给出描述</strong><small>说法由卖家决定</small></button>
-<button class="trade-step" type="button" data-detail="flow-trust"><span class="trade-symbol trade-symbol-choice" aria-hidden="true"><i></i><i></i></span><span class="module-caption">03 / RESPOND</span><strong>作出回应</strong><small>成交、核对或离场</small></button>
-<button class="trade-step" type="button" data-detail="flow-transfer"><span class="trade-symbol trade-symbol-receipt" aria-hidden="true"><i></i><i></i></span><span class="module-caption">04 / SETTLE</span><strong>承担结果</strong><small>本单得失记入钱包</small></button>
-</div>
-<div class="trade-loop" aria-label="一局五单，双方交替担任卖家"><span>卖家</span><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span>买家</span><p>五单换位 · 局末揭晓真相</p></div>
-<div class="story-actions"><button class="story-link" type="button" data-prepare-match>亲自试一局 ↗</button></div>
-<details class="chapter-more"><summary>核对、担保与结算</summary><div class="chapter-more-body"><div class="story-actions"><button class="story-link" type="button" data-detail="flow-probe">实拍与担保 ↗</button><button class="story-link" type="button" data-detail="flow-cashout">身份交换 ↗</button><button class="story-link" type="button" data-detail="flow-settlement">局末复盘 ↗</button><button class="story-link" type="button" data-detail="flow-briefing">进入之前 ↗</button></div><p>成交、实拍、担保、退出和砍价有各自的后果。所有金额均为游戏货币。</p><button class="story-link" type="button" data-detail="deliverable-scope">当前原型范围 ↗</button></div></details>
-</div>
-      </section>
-      <section class="view story-chapter" id="process" data-view="process" data-story-chapter aria-labelledby="process-title">
-<span class="story-anchor" aria-hidden="true"></span>
-<div class="story-content module-designed module-process">
-<p class="story-eyebrow"><span class="chapter-index">06 / MAKING ROOM</span><span>制作过程</span></p>
-<h2 class="story-title" id="process-title">让画面讲，<br>给阅读留一点空间。</h2>
-<p class="story-lead">把并列的说明，整理成主画面与可展开的细节。</p>
-<div class="story-plane design-proof" aria-label="本轮信息组织调整示意">
-<div class="proof-panel before"><span class="module-caption">调整前 · 多处同时解释</span><div class="proof-drawing proof-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>标本、滑杆、状态与说明同时出现。</p></div>
-<div class="proof-panel after"><span class="module-caption">现在 · 先看，再展开</span><div class="proof-drawing proof-hierarchy" aria-hidden="true"><i></i><i></i><i></i></div><p>一个主演示，细节留给下一次点击。</p></div>
-</div><p class="module-note proof-note">信息组织示意，来自本轮章节调整。</p>
-<details class="chapter-more"><summary>设计取舍与制作边界</summary><div class="chapter-more-body"><div class="design-decisions"><div><h3>连接始终在场</h3><p>保留双球与曲线轨道，让章节变化仍有连续的来路。</p></div><div><h3>操作带来回应</h3><p>形态、文字和动态一起说明当前状态，细节服务于辨认和使用。</p></div></div><div class="implementation-ledger" aria-label="当前作品状态"><div><span class="status-mark" aria-hidden="true">●</span><strong>已具备</strong><p>连续网页、局部演示与可试玩对局。</p></div><div><span class="status-mark pending" aria-hidden="true">○</span><strong>待验证</strong><p>真人理解、设备流畅度与数值平衡。</p></div></div><div class="story-actions"><button class="story-link" type="button" data-detail="course-process">制作记录 ↗</button><button class="story-link" type="button" data-detail="research-plan">测试计划 ↗</button></div></div></details>
-</div>
-      </section>
-      <section class="view story-chapter" id="deliverables" data-view="deliverables" data-story-chapter aria-labelledby="deliverables-title">
-        <span class="story-anchor" aria-hidden="true"></span>
-        <div class="story-content module-designed module-feedback">
-          <p class="story-eyebrow"><span class="chapter-index">07 / AFTER THE GAME</span><span>体验反馈</span></p>
-          <h2 class="story-title" id="deliverables-title">这一局之后，<br>你怎么想？</h2>
-          <p class="story-lead">哪一个细节，让你改变了决定？</p>
-          <div class="story-plane feedback-main"><form class="feedback-form" id="storyFeedback"><fieldset><legend>这个界面让你对对方有什么感受？</legend><label><input type="radio" name="impression" value="willing" required>更愿意相信</label><label><input type="radio" name="impression" value="cautious">更谨慎</label><label><input type="radio" name="impression" value="uncertain">说不清</label></fieldset><label for="feedbackComment">哪个细节影响了你？<textarea id="feedbackComment" name="comment" maxlength="280" rows="3" placeholder="例如某次等待、聊天气泡的变化，或一次要实拍的回应。"></textarea></label><p class="feedback-notice">反馈仅保存在当前浏览器，可通过“导出本机记录”留存。请勿填写姓名、电话等个人信息。</p><div class="feedback-submit"><button class="story-link" type="submit">保存到本机 ↗</button><output id="feedbackStatus" aria-live="polite"></output></div></form>
-          <p class="remote-records-note" data-records-status role="status">静态预览版：记录仅保存在当前浏览器。</p>
-          </div>
-<details class="chapter-more"><summary>本机记录与后续计划</summary><div class="chapter-more-body"><div class="evidence-grid" aria-label="当前浏览器的体验记录">
-            <div><strong class="evidence-value" id="metricViews">0</strong><span>浏览打开次数</span></div><div><strong class="evidence-value" id="metricEntry">0</strong><span>进入按钮点击</span></div><div><strong class="evidence-value" id="metricCompleted">0</strong><span>完成对局</span></div><div><strong class="evidence-value" id="metricRate">—</strong><span id="metricRateLabel">尚未开始对局</span></div>
-          </div><p class="evidence-note" id="evidenceStorageNote">记录和反馈只属于当前浏览器，不代表全站浏览量或独立人数。</p>
-          <div class="feedback-list" id="feedbackList" aria-label="最近的本机反馈"></div><div class="story-actions"><button class="story-link" type="button" data-detail="metrics-method">统计口径 ↗</button><button class="story-link" type="button" id="exportEvidence">导出本机记录 ↗</button><button class="story-link" type="button" data-detail="research-plan">后续测试 ↗</button><button class="story-link" type="button" data-detail="course-process">制作记录 ↗</button></div></div></details>
+    </figure>
+    <div class="evidence-divider"><span>购买和出售时，遇到哪些信息问题</span><span aria-hidden="true">↓</span></div>
+    <div class="evidence-exchange">
+      <figure class="evidence-side evidence-buyer" data-evidence-chart="buyerOpacity">
+        <div class="evidence-orbit">
+          <canvas data-evidence-sphere="warm" aria-hidden="true"></canvas>
+          <svg class="evidence-radial" viewBox="0 0 360 360" role="img" aria-labelledby="buyerChartTitle buyerChartDesc">
+            <title id="buyerChartTitle">购买时选择“信息不透明、卖方刻意隐瞒物品真实情况”：55.62%</title><desc id="buyerChartDesc">圆周为100%独立刻度，珊瑚色弧线表示该题受访消费者中选择信息不透明、卖方刻意隐瞒物品真实情况的比例。</desc>
+            <circle class="evidence-radial-ticks" cx="180" cy="180" r="169" pathLength="100"/>
+            <circle class="evidence-radial-track" cx="180" cy="180" r="155"/>
+            <circle class="evidence-radial-fill" data-evidence-arc cx="180" cy="180" r="155" pathLength="100" stroke-dasharray="55.62 100"/>
+          </svg>
+          <div class="evidence-orbit-label"><span class="evidence-perspective">购买商品时</span><p class="evidence-number"><span data-evidence-value="buyerOpacity">55.62</span><small>%</small></p><span class="evidence-orbit-scale">受访消费者占比 · 圆周 100%</span></div>
         </div>
-      </section>
-      <footer class="story-footer"><p>信界 / YOU &amp; I<br>毕业设计作品 · 可试玩网页原型<small class="sound-credit">Sounds by <a href="https://www.shapeforms.com/" target="_blank" rel="noopener noreferrer">Shapeforms Audio</a></small></p><button type="button" data-view-target="home">回到起点 ↑</button></footer>
+        <figcaption><h3>遇到<strong class="evidence-emphasis">信息不透明</strong>、<br>卖方刻意隐瞒物品真实情况</h3><p>购买二手商品时，选择此项的受访消费者占比。</p></figcaption>
+      </figure>
+      <div class="evidence-between" aria-hidden="true"><svg viewBox="0 0 180 80"><path d="M0 20C50 20 53 60 79 60M101 20C127 20 130 60 180 60"/><path d="M0 60C50 60 53 20 79 20M101 60C127 60 130 20 180 20"/></svg><span>信息差</span></div>
+      <figure class="evidence-side evidence-seller" data-evidence-chart="sellerAsymmetry">
+        <div class="evidence-orbit">
+          <canvas data-evidence-sphere="cool" aria-hidden="true"></canvas>
+          <svg class="evidence-radial" viewBox="0 0 360 360" role="img" aria-labelledby="sellerChartTitle sellerChartDesc">
+            <title id="sellerChartTitle">卖出时买卖双方信息不对等：33.82%</title><desc id="sellerChartDesc">圆周为100%独立刻度，青灰色弧线表示该题受访消费者中选择买卖双方信息不对等的比例。</desc>
+            <circle class="evidence-radial-ticks" cx="180" cy="180" r="169" pathLength="100"/>
+            <circle class="evidence-radial-track" cx="180" cy="180" r="155"/>
+            <circle class="evidence-radial-fill" data-evidence-arc cx="180" cy="180" r="155" pathLength="100" stroke-dasharray="33.82 100"/>
+          </svg>
+          <div class="evidence-orbit-label"><span class="evidence-perspective">出售商品时</span><p class="evidence-number"><span data-evidence-value="sellerAsymmetry">33.82</span><small>%</small></p><span class="evidence-orbit-scale">受访消费者占比 · 圆周 100%</span></div>
+        </div>
+        <figcaption><h3>遇到买卖双方<br><strong class="evidence-emphasis">信息不对等</strong></h3><p>出售二手商品时，选择此项的受访消费者占比。</p></figcaption>
+      </figure>
     </div>
+    <footer class="evidence-source">
+      <p>来源：艾媒咨询《2025—2026年中国二手电商行业发展状况与消费者行为调研数据》<br><span>2026 年 5 月 25 日发布 · 三项来自不同多选问题，独立展示，不可相加。</span></p>
+      <details id="evidenceMethod" data-sound-details><summary>数据来源与统计口径 <span aria-hidden="true">＋</span></summary><div class="evidence-method-body"><p>《2025—2026年中国二手电商行业发展状况与消费者行为调研数据》，发布于 <time datetime="2026-05-25">2026 年 5 月 25 日</time>。三张原图均注明：样本量 N=594，调研时间为 2025 年 7 月，本题为多选题。图表来源为艾媒数据中心、草莓派数据调查与计算系统。</p><p>百分比为相应调查题项的受访者占比，不是全国人群发生率，也不是被骗率。各项来自不同问题，不可相加或直接作差。公开页面未说明具体抽样及加权方法，本页保留原报告百分比，不反推人数；图形由《信界》重新设计。</p><a href="https://www.iimedia.cn/c400/111494.html" target="_blank" rel="noopener noreferrer">艾媒咨询原始发布 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a> <a href="https://tech.iimedia.cn/c400/111494.html" target="_blank" rel="noopener noreferrer">官方备用入口 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a></div></details>
+    </footer>
+  </section>
+  <section class="designer-letter" id="designer-letter" aria-labelledby="letterTitle">
+    <p class="letter-kicker">设计师来信</p>
+    <details class="letter-envelope" id="letterEnvelope">
+      <summary class="envelope-toggle" id="letterEnvelopeToggle" aria-controls="letterPaper">
+        <span class="envelope-paper-edge" aria-hidden="true"></span>
+        <span class="envelope-face" aria-hidden="true"></span>
+        <svg class="envelope-seams" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400 310 170M800 400 490 170"/></svg>
+        <span class="envelope-flap" aria-hidden="true"><svg viewBox="0 0 800 220" preserveAspectRatio="none"><path d="M0 0H800L414 208Q400 218 386 208Z"/></svg></span>
+        <span class="envelope-stamp" aria-hidden="true"><svg viewBox="0 0 110 74" fill="none"><g stroke="var(--trust)" transform="translate(36 36) rotate(-18)"><circle r="25"/><ellipse rx="10" ry="25"/><ellipse rx="19" ry="25"/><ellipse rx="25" ry="10"/><ellipse rx="25" ry="19"/></g><g stroke="var(--doubt)" transform="translate(75 36) rotate(18)"><circle r="25"/><ellipse rx="10" ry="25"/><ellipse rx="19" ry="25"/><ellipse rx="25" ry="10"/><ellipse rx="25" ry="19"/></g></svg></span>
+        <span class="envelope-recipient"><span class="envelope-to" aria-hidden="true">致</span><span class="envelope-title" id="letterTitle" role="heading" aria-level="2">屏幕前的你</span></span>
+        <span class="envelope-reading-title" aria-hidden="true">屏幕前的你</span>
+        <span class="envelope-sender">朱君豪<span>信界 / You&amp;I</span></span>
+        <span class="envelope-prompt"><span class="envelope-open-label">拆开这封信</span><span class="envelope-close-label">收起信纸</span><span class="envelope-arrow" aria-hidden="true">↗</span></span>
+      </summary>
+      <div class="letter-drawer" id="letterPaper">
+      <div class="letter-content">
+        <div class="letter-body"><p class="letter-greeting">你好，我是朱君豪，<br>《信界》的设计者。</p><p>我把一场旧物交易做成了这个游戏。卖家知道物品的真实情况，买家需要在有限的信息里作出判断。你会轮流站在双方的位置，试着描述、追问，也可以放弃交易。</p><p>我希望你在这里留意的，不只是最后的余额，还有自己在哪句话后选择了相信，又在哪个细节上开始犹豫。</p><p>谢谢你花时间来到这里。如果有什么看不懂、不顺手，或让你改变主意的地方，都欢迎告诉我。</p></div>
+        <div class="letter-signature"><span>朱君豪</span><p>《信界 / You&amp;I》设计者</p></div>
+        <div class="letter-contact" aria-label="联系与反馈">
+          <div class="letter-contact-heading"><h3>保持联系</h3><a href="about.html#deliverables">留下体验反馈 <span aria-hidden="true">↗</span></a></div>
+          <ul class="letter-contact-list" id="designerContacts">
+            <li class="letter-contact-item"><span class="letter-contact-label">邮箱</span><a class="letter-contact-value" href="mailto:zjh780130@gmail.com">zjh780130@gmail.com</a><button class="letter-copy" type="button" data-copy-contact="zjh780130@gmail.com" data-contact-label="邮箱" hidden>复制邮箱 <span aria-hidden="true">↗</span></button></li>
+            <li class="letter-contact-item"><span class="letter-contact-label">微信</span><span class="letter-contact-value">18038482899</span><button class="letter-copy" type="button" data-copy-contact="18038482899" data-contact-label="微信号" hidden>复制微信号 <span aria-hidden="true">↗</span></button></li>
+            <li class="letter-contact-item"><span class="letter-contact-label">QQ</span><span class="letter-contact-value">234060224</span><button class="letter-copy" type="button" data-copy-contact="234060224" data-contact-label="QQ号" hidden>复制 QQ 号 <span aria-hidden="true">↗</span></button></li>
+            <li class="letter-contact-item"><span class="letter-contact-label">电话</span><a class="letter-contact-value" href="tel:+8618038482899">18038482899</a><button class="letter-copy" type="button" data-copy-contact="18038482899" data-contact-label="电话号码" hidden>复制电话号码 <span aria-hidden="true">↗</span></button></li>
+          </ul>
+          <figure class="letter-wechat"><img id="letterWechatQr" src="assets/wechat-contact-qr.png" width="717" height="723" alt="朱君豪的微信二维码" loading="lazy" decoding="async"><figcaption><strong>微信扫码添加</strong><span>也可以复制上方微信号</span></figcaption></figure>
+          <p class="letter-copy-status" id="letterCopyStatus" role="status" aria-live="polite"></p>
+        </div>
+        <button class="letter-bottom-close" type="button" data-close-letter hidden>收好这封信 <span aria-hidden="true">↑</span></button>
+      </div>
+      </div>
+    </details>
+  </section>
   </main>
-
-  <div class="mobile-shortcuts" aria-label="手机快捷导航" hidden>
-    <button type="button" data-view-target="home"><span aria-hidden="true">↖</span> 首页</button>
-    <details class="mobile-chapter-menu"><summary><span id="mobileCurrentChapter">章节</span><span aria-hidden="true">⌃</span></summary><nav aria-label="跳转到章节"><button type="button" data-view-target="concept">项目概念</button><button type="button" data-view-target="research">研究命题</button><button type="button" data-view-target="system">视觉系统</button><button type="button" data-view-target="motion">动画设计</button><button type="button" data-view-target="flow">交互流程</button><button type="button" data-view-target="process">制作过程</button><button type="button" data-view-target="deliverables">体验反馈</button></nav></details>
+  <footer class="site-footer final-footer"><a class="site-identity" href="index.html">信界<span lang="en">You&amp;I</span></a><a href="about.html">设计说明 <span aria-hidden="true">↗</span></a><a href="#main-content">回到顶部 ↑</a></footer>
+  <div class="intro-overlay" id="introOverlay" hidden role="dialog" aria-modal="true" aria-label="双向吸引开场动画">
+    <div class="intro-overlay-label"><span>信界 / YOU &amp; I</span><span>双向吸引</span></div>
+    <button id="introOverlaySkip" type="button">跳过开场</button>
   </div>
-
-  <dialog class="story-detail" id="storyDetail" aria-labelledby="detailTitle" aria-describedby="detailKicker">
-    <div class="detail-shell"><header class="detail-header"><p id="detailKicker"></p><h2 id="detailTitle"></h2><button type="button" data-close-detail aria-label="关闭详情">×</button></header><div id="detailBody" class="detail-body"></div></div>
-  </dialog>
-  <script src="assets/release-20261104-r2/story-content.js"></script>
-  <script src="assets/release-20261104-r2/records-client.js"></script>
-  <script src="assets/release-20261104-r2/site-audio.js"></script>
-  <script src="assets/release-20261104-r2/match-content.js"></script>
-  <script src="assets/release-20261104-r2/match-rules.js"></script>
-  <script src="assets/release-20261104-r2/app.js"></script>
-  <script src="assets/release-20261104-r2/match-ui.js"></script>
-  <script src="assets/release-20261104-r2/visual.js"></script>
-  <script src="assets/release-20261104-r2/intro.js"></script>
-  <script src="assets/release-20261104-r2/ink-interactions.js"></script>
-  <script src="assets/release-20261104-r2/narrative-scene.js"></script>
-  <script src="assets/release-20261104-r2/reading-input.js"></script>
-  <script src="assets/release-20261104-r2/story.js"></script>
-  <script src="assets/release-20261104-r2/interaction-motion.js"></script>
-  <script src="assets/release-20261104-r2/detail-explorer.js"></script>
-  <script src="assets/release-20261104-r2/ui-art.js"></script>
-  <script src="assets/release-20261104-r2/chapter-interactions.js"></script>
+  <script src="site.js?v=4e1f5da0821c9120"></script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 </body>
 </html>
