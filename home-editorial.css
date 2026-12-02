@@ -1,0 +1,373 @@
+/* 双球越过版心边缘，品牌与入口沿同一条左轴排列。 */
+.home-hero {
+  position: relative;
+  min-height: calc(100svh - var(--home-nav-height));
+  overflow: hidden;
+  overflow: clip;
+}
+.home-hero .landing {
+  position: relative;
+  display: block;
+  height: calc(100svh - var(--home-nav-height));
+  min-height: 620px;
+  max-height: none;
+  padding: 0;
+  text-align: left;
+}
+.landing-title {
+  position: absolute;
+  z-index: 2;
+  top: 14%;
+  left: var(--page-gutter);
+  pointer-events: none;
+}
+.landing-title h1 {
+  margin: 0;
+  font: 400 clamp(136px, 14.5vw, 268px)/1 var(--display-font);
+  letter-spacing: -.055em;
+  text-indent: 0;
+}
+.landing-title .hero-wordmark {
+  margin: 22px 0 0 6px;
+  color: var(--ink);
+  font: 400 clamp(22px, 2.3vw, 38px)/1.2 var(--data-font);
+  letter-spacing: -.055em;
+}
+.home-hero .relation-scene {
+  position: absolute;
+  top: -10%;
+  left: 27%;
+  width: 84%;
+  max-width: none;
+  height: 116%;
+  margin: 0;
+}
+.home-hero .relation-label { display: none; }
+.hero-description {
+  position: absolute;
+  z-index: 3;
+  bottom: 205px;
+  left: var(--page-gutter);
+}
+.hero-description > p {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 2.1vw, 32px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -.035em;
+}
+.hero-description > span { font-size: 13px; color: var(--muted); }
+.home-hero .landing-actions {
+  position: absolute;
+  bottom: 104px;
+  left: var(--page-gutter);
+  z-index: 3;
+}
+.landing-actions .action-primary { min-width: 218px; justify-content: space-between; }
+.home-hero .landing-footer {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  min-height: 56px;
+  padding-inline: var(--page-gutter);
+}
+.scroll-invitation { font-size: 12px; }
+.motion-controls { gap: 24px; }
+.motion-controls button { font-size: 12px; color: var(--muted); }
+body[data-page="home"] .home-navigation {
+  height: var(--home-nav-height);
+  padding-inline: var(--page-gutter);
+  background: var(--shell);
+  box-shadow: none;
+}
+body[data-page="home"] { --home-nav-height: 72px; }
+body[data-page="home"] .home-navigation.is-scrolled { background: var(--shell); box-shadow: none; }
+body[data-page="home"] .home-nav > a,
+body[data-page="home"] .home-nav summary { font-size: 13px; }
+
+/* 数据从前一段真实对话继续展开，三项口径各自独立。 */
+.real-world {
+  padding: var(--section-space) var(--page-gutter) 56px;
+  background: var(--paper);
+  border-top: 0;
+}
+.evidence-header {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  max-width: var(--content-max);
+  margin-bottom: 64px;
+}
+.evidence-kicker { grid-column: 1 / 4; margin: 14px 0 0; font-size: 13px; letter-spacing: 0; }
+.evidence-header h2 {
+  grid-column: 5 / 13;
+  font-family: var(--body-font);
+  font-size: var(--type-section);
+  line-height: 1.25;
+  letter-spacing: -.06em;
+}
+.evidence-year { position: static; grid-column: 5 / 13; flex-direction: row; justify-content: space-between; text-align: left; font-size: 13px; }
+.evidence-priority { grid-template-columns: 1fr 1.55fr; gap: 64px; max-width: var(--content-max); padding-block: 40px 56px; }
+.evidence-perspective { font-size: 13px; letter-spacing: 0; }
+.evidence-priority h3 { font-size: 24px; font-weight: 400; }
+.evidence-priority .evidence-emphasis { font-size: clamp(32px, 3.2vw, 48px); font-weight: 500; letter-spacing: -.06em; }
+.evidence-priority figcaption > p:last-child { font-size: 14px; }
+.evidence-priority .evidence-number { font-size: clamp(92px, 11vw, 180px); line-height: 1.1; }
+.evidence-ruler-labels { font-size: 12px; }
+.evidence-divider { align-items: flex-start; flex-direction: row; justify-content: space-between; max-width: var(--content-max); margin-top: 48px; font-size: 13px; letter-spacing: 0; }
+.evidence-exchange { max-width: 1200px; gap: 15%; margin-block: 44px 80px; }
+.evidence-seller { padding-top: 100px; }
+.evidence-side { text-align: left; }
+.evidence-orbit { max-width: 440px; margin-left: 0; }
+.evidence-orbit-label .evidence-number { font-size: clamp(64px, 6.2vw, 102px); }
+.evidence-orbit-scale { font-size: 11px; }
+.evidence-side h3 { font-size: 22px; }
+.evidence-emphasis { font-size: 32px; font-weight: 500; }
+.evidence-side figcaption > p { font-size: 13px; }
+.evidence-between { top: 200px; }
+.evidence-source { max-width: var(--content-max); grid-template-columns: 1.3fr 1fr; gap: 64px; }
+.evidence-source > p, .evidence-source > p > span, .evidence-source summary { font-size: 12px; }
+.evidence-method-body { font-size: 14px; }
+
+/* 来信保留纸张的可读宽度，闭合信封与作者信息组成最后一幅画面。 */
+.designer-letter {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(48px, 8vw, 160px);
+  padding: var(--section-space) var(--page-gutter);
+  background: var(--shell);
+  border-top: 0;
+}
+.letter-intro { padding-top: 16px; }
+.letter-kicker { margin: 0 0 32px; font-size: 13px; letter-spacing: 0; }
+.letter-intro-title { margin: 0 0 36px; font-size: clamp(32px, 3.8vw, 60px); line-height: 1.3; letter-spacing: -.05em; }
+.letter-intro-author { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.letter-envelope { width: 100%; min-width: 0; max-width: 920px; margin: 0; }
+.letter-intro, .letter-drawer { min-width: 0; }
+.envelope-toggle { width: 100%; min-width: 0; height: auto; aspect-ratio: 2; }
+.envelope-face { background: #e2d5c2; box-shadow: 0 20px 35px -28px #2d292560; }
+.envelope-flap svg { fill: #e9ddcb; }
+.envelope-title { font-family: var(--body-font); font-size: clamp(28px, 2.8vw, 44px); font-weight: 400; letter-spacing: -.03em; }
+.envelope-sender > span { font-size: 11px; }
+.envelope-arrow { border: 0; border-radius: 0; }
+.letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-toggle { aspect-ratio: auto; }
+.letter-content { margin: 12px 0 0; padding: 48px clamp(24px, 4vw, 64px) 32px; }
+.letter-body { line-height: 1.95; letter-spacing: 0; }
+.letter-body .letter-greeting { font-family: var(--body-font); font-size: 26px; line-height: 1.65; }
+.letter-contact-label, .letter-signature > p { font-size: 12px; }
+.letter-end-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; }
+.letter-end-actions .action-primary { min-width: 180px; }
+.letter-end-actions .letter-bottom-close { margin: 0; }
+.letter-wechat img { width: 160px; }
+
+@media (min-width: 1500px) {
+  .home-hero .relation-scene { top: -8%; left: 26%; }
+  .hero-description { bottom: 230px; }
+  .home-hero .landing-actions { bottom: 128px; }
+}
+@media (min-width: 701px) and (max-width: 1023px) {
+  .landing-title { top: 16%; }
+  .landing-title h1 { font-size: 150px; }
+  .home-hero .relation-scene { left: 16%; top: -1%; width: 105%; height: 100%; }
+  .hero-description { bottom: 230px; }
+  .home-hero .landing-actions { bottom: 136px; }
+  .evidence-header { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px; }
+  .evidence-kicker { grid-column: 1 / 4; }
+  .evidence-header h2, .evidence-year { grid-column: 4 / 9; }
+  .evidence-priority { gap: 32px; }
+  .evidence-exchange { gap: 9%; }
+  .evidence-seller { padding-top: 64px; }
+  .evidence-orbit-label .evidence-number { font-size: 52px; }
+  .evidence-orbit-scale { font-size: 9px; }
+  .evidence-between { width: 70px; top: 170px; }
+  .evidence-source { gap: 32px; }
+  .designer-letter { grid-template-columns: 1fr; gap: 56px; }
+  .letter-intro { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .letter-intro-title { margin: 0; }
+  .letter-kicker { margin: 0; }
+  .letter-envelope { max-width: 800px; }
+}
+@media (max-width: 700px) {
+  body[data-page="home"] { --home-nav-height: 64px; }
+  body[data-page="home"] .home-navigation { padding-inline: 24px; }
+  body[data-page="home"] .home-nav > a, body[data-page="home"] .home-nav summary { font-size: 12px; }
+  .home-hero .landing { min-height: 640px; height: calc(100svh - 64px); }
+  .landing-title { top: 48px; left: 24px; }
+  .landing-title h1 { font-size: clamp(102px, 29vw, 168px); }
+  .landing-title .hero-wordmark { font-size: 20px; margin: 12px 0 0 4px; }
+  .home-hero .relation-scene { left: 2%; top: 12%; width: 130%; height: 75%; }
+  .hero-description { bottom: 166px; left: 24px; }
+  .hero-description > p { font-size: 21px; line-height: 1.45; margin-bottom: 10px; }
+  .hero-description > span { font-size: 12px; }
+  .home-hero .landing-actions { left: 24px; bottom: 80px; }
+  .landing-actions .action-primary { min-width: 190px; min-height: 52px; font-size: 14px; }
+  .home-hero .landing-footer { gap: 12px; min-height: 48px; bottom: 6px; padding-inline: 24px; }
+  .scroll-invitation { font-size: 10px; }
+  .motion-controls { gap: 12px; }
+  .motion-controls button { font-size: 10px; }
+  .real-world { padding: 72px 24px 40px; }
+  .evidence-header { display: block; margin-bottom: 36px; }
+  .evidence-kicker { margin: 0 0 24px; font-size: 12px; }
+  .evidence-header h2 { font-size: 38px; line-height: 1.3; }
+  .evidence-year { margin-top: 24px; gap: 12px; font-size: 11px; }
+  .evidence-priority { gap: 28px; padding: 30px 0 36px; }
+  .evidence-priority h3 { font-size: 20px; }
+  .evidence-priority .evidence-emphasis { font-size: 32px; }
+  .evidence-priority figcaption > p:last-child { font-size: 13px; }
+  .evidence-priority .evidence-number { font-size: clamp(78px, 24vw, 125px); }
+  .evidence-divider { margin-top: 32px; font-size: 12px; }
+  .evidence-exchange { margin: 36px auto 48px; gap: 48px; }
+  .evidence-side { text-align: left; }
+  .evidence-seller { padding-top: 0; }
+  .evidence-orbit { margin-inline: auto; }
+  .evidence-orbit-label .evidence-number { font-size: 66px; }
+  .evidence-orbit-scale { font-size: 10px; }
+  .evidence-side h3 { font-size: 20px; }
+  .evidence-side figcaption > p { font-size: 13px; }
+  .evidence-source { gap: 12px; }
+  .evidence-source > p, .evidence-source > p > span, .evidence-source summary { font-size: 12px; }
+  .designer-letter { grid-template-columns: minmax(0,1fr); gap: 48px; padding: 72px 24px; }
+  .letter-intro { padding: 0; }
+  .letter-kicker { margin-bottom: 24px; font-size: 12px; }
+  .letter-intro-title { margin-bottom: 20px; font-size: 36px; }
+  .letter-intro-author { font-size: 12px; }
+  .envelope-toggle { min-height: 220px; }
+  .envelope-title { font-size: 27px; }
+  .envelope-sender { left: 20px; bottom: 18px; font-size: 12px; }
+  .envelope-prompt { right: 16px; bottom: 14px; font-size: 11px; gap: 8px; }
+  .envelope-stamp { width: 68px; height: 46px; right: 16px; top: 16px; }
+  .letter-envelope:is(.is-open,[open]:not(.letter-enhanced)) .envelope-toggle { min-height: 0; height: 90px; }
+  .letter-content { padding: 30px 22px 24px; }
+  .letter-body { font-size: 15px; }
+  .letter-body .letter-greeting { font-size: 23px; }
+  .letter-end-actions { gap: 20px; }
+  .letter-end-actions .action-primary { min-width: 170px; min-height: 48px; font-size: 14px; }
+  .letter-wechat img { width: 144px; }
+}
+@media (max-height: 760px) and (min-width: 1024px) {
+  .home-hero .landing { min-height: 560px; }
+  .landing-title { top: 10%; }
+  .landing-title h1 { font-size: 170px; }
+  .hero-description { bottom: 175px; }
+  .home-hero .landing-actions { bottom: 84px; }
+  .hero-description > p { font-size: 24px; }
+}
+
+/* 主手机与对话特写共享内容，辅助手机退入后景。 */
+.product-story { --showcase-story-height: 370svh; background: var(--shell); border-top: 0; }
+.showcase-heading { padding: 36px var(--page-gutter) 0; text-align: left; }
+.showcase-heading > p { font-size: 13px; letter-spacing: 0; margin-bottom: 16px; }
+.showcase-heading h2 { max-width: 8em; font-size: clamp(30px, 3.2vw, 52px); font-weight: 400; line-height: 1.3; }
+.product-story:not(.is-static) .demo-phone { top: 54px; width: clamp(288px, calc((100svh - 300px)*.56), 378px); }
+.product-story:not(.is-static) .demo-device { height: min(730px, calc(100svh - 300px)); padding: 7px; }
+.demo-person-meta { margin-bottom: 12px; }
+.demo-person-meta strong { font-size: 16px; }
+.demo-person-meta span { font-size: 12px; }
+.demo-screen { font-size: 13px; grid-template-rows: 58px 30px minmax(0,1fr) auto; }
+.demo-contact { padding: 10px 14px; }
+.demo-contact strong { font-size: 14px; }
+.demo-contact small { font-size: 11px; }
+.demo-wallet, .demo-wallet b { font-size: 11px; }
+.demo-item h3 { font-size: 18px; }
+.demo-item p { font-size: 12px; }
+.demo-item small { font-size: 10px; }
+.demo-price { font-size: 15px; }
+.demo-message { font-size: 13px; padding: 10px 12px; }
+.demo-message[data-side="system"] { font-size: 11px; }
+.demo-choice { min-height: 38px; font-size: 12px; }
+.demo-waiting { font-size: 12px; }
+.demo-conversation { gap: 12px; padding: 12px; }
+.demo-contact img { width: 32px; height: 32px; }
+.demo-preparing { padding: 24px 16px; }
+.demo-preparing > h3 { margin-block: 20px; font-size: 24px; }
+.demo-preparing > small { font-size: 11px; }
+.demo-person-option { border-radius: 0; padding: 6px; }
+.demo-person-option img { border-radius: 0; }
+.demo-person-option b { font-size: 14px; }
+.demo-person-option p { font-size: 11px; }
+.demo-trait-label { margin-top: 24px; font-size: 13px; }
+.demo-traits > span { border-radius: 0; font-size: 12px; }
+.demo-fake-start { border-radius: 0; font-size: 14px; margin-top: 24px; padding: 12px; }
+.showcase-quote { top: 35%; left: var(--page-gutter); width: min(34vw, 480px); }
+.showcase-quote-person { font-size: 13px; margin-bottom: 24px; }
+.showcase-quote blockquote { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: clamp(24px, 2.5vw, 38px); line-height: 1.7; }
+.showcase-quote[data-side] blockquote { border: 0; border-radius: 0; background: transparent; }
+.showcase-focus-choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+.showcase-focus-choices > span { padding: 12px 16px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 13px; }
+.showcase-focus-choices > .is-selected { color: var(--surface); background: var(--doubt); border-color: var(--doubt); }
+.showcase-transport { inset-inline: var(--page-gutter); padding-bottom: 30px; gap: 24px; }
+.demo-people { gap: 32px; }
+.demo-people button { font-size: 14px; }
+#showcaseCaption { font-size: 13px; }
+.showcase-playback { font-size: 12px; }
+.showcase-artifacts { display: none; }
+.home-nav-mobile { display: none !important; }
+.is-static .showcase-heading { padding: 72px var(--page-gutter) 0; }
+.is-static .showcase-phones { max-width: 1440px; padding-inline: var(--page-gutter); gap: 40px; }
+.is-static .demo-phone { max-width: 356px; }
+.is-static .demo-device { height: 640px; }
+.is-static .showcase-transport { margin-inline: var(--page-gutter); }
+@media (min-width: 901px) {
+  /* 三机同时展示时缩短标题占高，让人物信息拥有独立阅读空间。 */
+  .product-story[data-heading-layout="compact"] .showcase-heading { padding-top: 4px; }
+  .product-story[data-heading-layout="compact"] .showcase-heading > p { display: none; }
+  .product-story[data-heading-layout="compact"] .showcase-heading h2 { max-width: none; font-size: 18px; line-height: 1.15; }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  .showcase-heading { padding-top: 28px; }
+  .showcase-heading h2 { font-size: 32px; }
+  .product-story[data-heading-layout="compact"] .showcase-heading { padding-top: 0; }
+  .product-story[data-heading-layout="compact"] .showcase-heading h2 { font-size: 16px; }
+  .product-story:not(.is-static) .demo-phone { top: 45px; width: 284px; }
+  .product-story:not(.is-static) .demo-device { height: calc(100svh - 245px); }
+  .demo-screen { grid-template-rows: 52px 26px minmax(0,1fr) auto; }
+  .demo-conversation { gap: 8px; padding: 10px; }
+  .demo-message { font-size: 12px; padding: 8px 10px; }
+  .demo-messages .demo-message:nth-last-child(n+3) { display: none; }
+  .demo-item { padding: 8px; }
+  .demo-item h3 { font-size: 16px; }
+  .demo-preparing { padding: 14px 12px; }
+  .demo-preparing > h3 { font-size: 21px; margin-block: 12px; }
+  .demo-trait-label { margin-top: 16px; }
+  .demo-fake-start { margin-top: 16px; padding: 8px; }
+  .showcase-quote { top: 32%; }
+  .showcase-quote blockquote { font-size: 27px; }
+}
+@media (max-width: 900px) {
+  .showcase-heading { padding-top: 24px; text-align: center; }
+  .showcase-heading > p { margin-bottom: 8px; font-size: 12px; }
+  .showcase-heading h2 { max-width: none; font-size: 30px; }
+  .product-story:not(.is-static) .demo-phone { top: 153px; width: min(342px, calc((100svh - 300px)*.58)); }
+  .product-story:not(.is-static) .demo-device { height: min(640px, calc(100svh - 340px)); }
+  .showcase-quote { top: 100px; left: 50%; width: calc(100% - 48px); max-width: 560px; }
+  .showcase-quote blockquote { font-size: 16px; line-height: 1.6; padding: 0; }
+  .showcase-focus-choices { display: none; }
+  .showcase-transport { inset-inline: 24px; justify-content: center; gap: 2px 16px; padding-bottom: 18px; }
+  .demo-people { flex-basis: 100%; justify-content: center; gap: 36px; }
+  .demo-people button { font-size: 14px; }
+  #showcaseCaption { max-width: 230px; font-size: 11px; }
+  .showcase-playback { min-height: 34px; font-size: 11px; gap: 8px; }
+  .is-static .showcase-phones { grid-template-columns: 1fr; }
+  .is-static .demo-device { height: 620px; }
+}
+@media (max-width: 700px) {
+  .home-nav-mobile { display: flex !important; }
+  .product-story { --showcase-story-height: 350svh; }
+  .demo-preparing { padding: 16px 12px; }
+  .demo-preparing > h3 { font-size: 21px; margin-block: 14px; }
+  .demo-person-option p { font-size: 10px; }
+  .demo-trait-label { margin-top: 16px; }
+  .demo-fake-start { margin-top: 16px; padding: 10px; }
+  .demo-person-meta { margin-bottom: 8px; }
+  .demo-person-meta strong { font-size: 14px; }
+  .demo-person-meta span { font-size: 11px; }
+  .demo-message { font-size: 12px; padding: 8px 10px; }
+  .demo-messages .demo-message:nth-last-child(n+3) { display: none; }
+  .demo-screen { grid-template-rows: 52px 26px minmax(0,1fr) auto; }
+  .demo-item { padding: 9px; }
+  .demo-item h3 { font-size: 16px; }
+  .demo-choice { font-size: 11px; min-height: 34px; }
+  .showcase-transport { gap: 0 16px; }
+}

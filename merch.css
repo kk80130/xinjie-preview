@@ -1,0 +1,151 @@
+/* 产品图共用页面边界；交互只在用户操作时切换，不接管滚动。 */
+.merch-section {
+  min-height: 100svh;
+  padding: 64px clamp(24px, 6vw, 96px) 48px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  background: var(--shell);
+}
+.merch-section--cards { background: #e5dfd5; }
+.merch-section--fold { background: #f4eee5; }
+.merch-heading, .merch-controls {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+.merch-heading p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+.merch-heading h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.04em; }
+.merch-heading > span { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.merch-visual {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  height: clamp(360px, 60svh, 620px);
+  margin: 0 auto;
+  perspective: 1600px;
+}
+.merch-art, .merch-flipper, .merch-face { width: 100%; height: 100%; }
+.merch-art { object-fit: contain; }
+.merch-flipper { position: relative; transform-style: preserve-3d; transition: transform 520ms cubic-bezier(.2,.7,.2,1); }
+.merch-flipper.is-flipped { transform: rotateY(180deg); }
+.merch-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.merch-face--front { transform: rotateY(0deg) translateZ(1px); }
+.merch-face--back { transform: rotateY(180deg); }
+.merch-face[aria-hidden="true"] { visibility: hidden; }
+.merch-face[aria-hidden="false"] { visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .merch-flipper, .merch-flipper.is-flipped, .merch-face--back { transform: none; }
+  .merch-flipper { transform-style: flat; }
+  .merch-face { backface-visibility: visible; }
+}
+.merch-face--back .merch-art { padding: 32px; }
+.merch-section--fold .merch-art.is-cover { padding: 10px; }
+.merch-controls { align-items: center; }
+.merch-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.merch-controls button, .merch-heading button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 12px;
+  transition: color 160ms, background 160ms, transform 160ms;
+}
+.merch-controls button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.merch-controls button:hover, .merch-heading button:hover { transform: translateY(-2px); border-color: var(--doubt); }
+.merch-controls button:active, .merch-heading button:active { transform: translateY(1px); }
+.merch-controls .merch-enlarge { border-color: transparent; white-space: nowrap; }
+.merch-dialog { width: min(1300px, 96vw); max-height: 96svh; padding: 16px; border: 1px solid var(--line); background: var(--shell); color: var(--ink); }
+.merch-dialog::backdrop { background: #231f1bd9; }
+.merch-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 12px; font-size: 14px; }
+.merch-dialog button { min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); background: transparent; }
+.merch-dialog img { max-width: 100%; width: auto; max-height: calc(90svh - 80px); margin: auto; object-fit: contain; }
+@media (max-width: 700px) {
+  .merch-section { min-height: 85svh; padding: 44px 24px 32px; gap: 24px; }
+  .merch-heading { align-items: start; }
+  .merch-heading > span { display: none; }
+  .merch-visual { height: clamp(260px, 48svh, 420px); }
+  .merch-section--posters .merch-visual { height: 54svh; }
+  .merch-controls { flex-wrap: wrap; gap: 8px; }
+  .merch-controls button { padding-inline: 12px; }
+  .merch-controls .merch-enlarge { margin-left: auto; }
+  .merch-face--back .merch-art { padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .merch-flipper, .merch-controls button { transition: none; }
+}
+.visual-paused .merch-flipper { transition: none; }
+
+/* 原稿各自占据画面，纸品的比例与阅读方式决定构图。 */
+.merch-section { min-height: 0; padding: var(--section-space) var(--page-gutter); gap: 56px; border-top: 0; }
+.merch-heading, .merch-controls, .merch-visual { max-width: var(--content-max); }
+.merch-heading p { font-size: 13px; margin-bottom: 24px; }
+.merch-heading h2 { font-size: var(--type-section); font-weight: 400; line-height: 1.3; letter-spacing: -.055em; }
+.merch-heading > span { max-width: 220px; font-size: 12px; line-height: 1.8; white-space: normal; }
+.merch-section--posters { background: #2d2925; color: var(--paper); }
+.merch-section--posters .merch-heading { align-items: end; }
+.merch-section--posters .merch-heading p { color: #bfb3a3; }
+.merch-section--posters .merch-controls { width: auto; margin: 0; gap: 32px; }
+.merch-section--posters .merch-controls button { color: var(--paper); border-color: #71665b; }
+.merch-section--posters .merch-controls button[aria-pressed="true"] { color: var(--ink); background: var(--shell); }
+.poster-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 32px; padding: 24px 0; clip-path: inset(0 var(--mask-inset,0%)); }
+.poster-panel { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; transform: translateY(18px) scale(.95); opacity: .74; transition: transform var(--duration-scene) var(--ease-arrive), opacity var(--duration-reveal) var(--ease-arrive); }
+.poster-panel.is-selected { transform: translateY(-18px); opacity: 1; }
+.poster-panel img { display: block; width: 100%; height: auto; max-height: 740px; object-fit: contain; box-shadow: 0 24px 32px -24px #0009; }
+.poster-panel:focus-visible { outline-color: var(--paper); outline-offset: 8px; }
+.merch-section--cards { background: #faf8f4; }
+.card-editorial-grid { display: grid; grid-template-columns: minmax(0,8fr) minmax(0,4fr); gap: 48px; align-items: center; }
+.card-editorial-grid .merch-visual { height: auto; aspect-ratio: 1.48; }
+.card-back-study { padding-top: 96px; min-width: 0; }
+.card-back-study p { font-size: 20px; margin: 0 0 32px; }
+.card-back-study img { display: block; width: 100%; height: auto; transform: rotate(-5deg); box-shadow: 0 22px 24px -22px #2d292540; }
+.merch-section--fold { background: #dce3df; }
+.merch-section--fold .merch-controls { width: auto; margin: 0; gap: 24px; }
+.fold-editorial-grid { display: grid; grid-template-columns: minmax(100px,2fr) minmax(0,10fr); gap: clamp(32px,7vw,120px); align-items: center; }
+.fold-cover-study { margin: 48px 0 0; }
+.fold-cover-study img { display: block; width: 100%; max-height: 520px; object-fit: contain; }
+.fold-spread { overflow: hidden; background: #e9e2d6; }
+.fold-spread img { display: block; width: 100%; height: auto; transform-origin: 60% 50%; transition: transform var(--duration-scene) var(--ease-arrive); }
+.merch-section--fold.is-detail .fold-spread img { transform: scale(1.75); }
+@media (min-width: 701px) and (max-width: 1023px) {
+  .merch-heading h2 { font-size: 44px; }
+  .merch-section--posters .merch-controls, .merch-section--fold .merch-controls { flex-direction: column; align-items: end; gap: 16px; }
+  .poster-gallery { gap: 20px; }
+  .card-editorial-grid { gap: 24px; grid-template-columns: 5fr 3fr; }
+  .card-back-study p { font-size: 16px; }
+  .fold-editorial-grid { grid-template-columns: 1.5fr 6.5fr; gap: 32px; }
+}
+@media (max-width: 700px) {
+  .merch-section { padding: 72px 24px; gap: 36px; }
+  .merch-heading { flex-direction: column; align-items: start; gap: 24px; }
+  .merch-heading p { margin-bottom: 20px; font-size: 12px; }
+  .merch-heading h2 { font-size: 36px; line-height: 1.3; }
+  .merch-section--posters .merch-heading { align-items: start; }
+  .merch-section--posters .merch-controls, .merch-section--fold .merch-controls { width: 100%; gap: 8px; }
+  .merch-controls button { font-size: 12px; padding-inline: 12px; }
+  .poster-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; padding: 16px 0; align-items: end; }
+  .poster-panel { transform: translateY(0) scale(.94); }
+  .poster-panel.is-selected { transform: translateY(-12px) scale(1.04); }
+  .poster-gallery:has(.poster-panel.is-selected) { grid-template-columns: 1.8fr 1fr 1fr; }
+  .poster-gallery:has(.poster-panel:nth-child(2).is-selected) { grid-template-columns: 1fr 1.8fr 1fr; }
+  .poster-gallery:has(.poster-panel:nth-child(3).is-selected) { grid-template-columns: 1fr 1fr 1.8fr; }
+  .card-editorial-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .card-editorial-grid .merch-visual { aspect-ratio: 1.3; }
+  .card-back-study { max-width: 64%; padding-top: 0; margin: 0 0 0 auto; }
+  .card-back-study p { font-size: 16px; margin-bottom: 24px; }
+  .fold-editorial-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .fold-cover-study { width: 28%; margin: 0; }
+  .fold-cover-study img { max-height: 220px; }
+  .fold-spread { margin-inline: -24px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .poster-panel, .fold-spread img { transition: none; }
+}
+.visual-paused .poster-panel, .visual-paused .fold-spread img { transition: none; }

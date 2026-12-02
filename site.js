@@ -939,7 +939,7 @@
     opener?.focus({ preventScroll: true });
   }
   function play(event) {
-    if (active || reduced.matches) return;
+    if (active || reduced.matches || document.documentElement.classList.contains("visual-paused")) return;
     // 结束后回到发起重播的章节，保留阅读位置和分享锚点。
     opener = event.currentTarget;
     window.uiSiteAudio?.cancel("intro"); soundAt = 0;
@@ -976,9 +976,11 @@
     }
   });
   function syncMotionPreference() {
-    if (reduced.matches && active) finish();
-    replayButtons.forEach((button) => { button.disabled = reduced.matches; });
+    const stopped = reduced.matches || document.documentElement.classList.contains("visual-paused");
+    if (stopped && active) finish();
+    replayButtons.forEach((button) => { button.disabled = stopped; });
   }
+  new MutationObserver(syncMotionPreference).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   reduced.addEventListener("change", syncMotionPreference);
   syncMotionPreference();
 })();
@@ -1954,17 +1956,18 @@
   const amount = value => Number(value || 0).toFixed(1);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 900px)");
-  const short = matchMedia("(max-height: 650px) and (max-width: 900px), (max-height: 500px)");
+  const short = matchMedia("(max-height: 650px)");
   const title = document.getElementById("showcaseTitle");
   const quote = document.getElementById("showcaseQuote");
   const speaker = document.getElementById("showcaseSpeaker");
   const caption = document.getElementById("showcaseCaption");
   const portrait = document.getElementById("showcasePortrait");
+  const focusChoices = document.getElementById("showcaseFocusChoices");
   const playback = document.getElementById("showcasePlayback");
   const jumps = [...story.querySelectorAll("[data-demo-jump]")];
   const manual = [2,2,2];
   let staticMode = false, pending = 0, progress = 0, start = 0, travel = 1;
-  let timer = 0, sceneKey = "", autoFrame = 0, pickedPerson = 0, inView = false, paused = false;
+  let timer = 0, sceneKey = "", autoFrame = 0, pickedPerson = 0, inView = false, autoplay = false;
   const durations = [2200, 1600, 2800, 2600, 4000];
   const titles = ["多看一处细节。", "价格，还能谈。", "一句担保，够吗？"];
   const subtitles = ["追问实拍", "砍价让价", "要求担保"];
@@ -2014,13 +2017,15 @@
   }
   function personPose(x,y,scale,opacity,angle=0) { return {x,y,scale,opacity,angle}; }
   function poses(mode,active) {
-    if (narrow.matches) return characters.map((_,index) => personPose(index === active ? 0 : (index > active ? 48 : -48),index === active ? 0 : 15,index === active ? 1 : .96,index === active ? 1 : 0));
+    if (narrow.matches) return characters.map((_,index) => personPose(0,0,1,index === active ? 1 : 0));
     const spread = Math.min(innerWidth * .245,342);
     if (mode === "select") return [personPose(0,7,1,1),personPose(0,35,.9,0),personPose(0,55,.84,0)];
-    if (mode === "fan" || mode === "finish") return [personPose(-spread,25,.94,1,-4),personPose(0,0,1,1),personPose(spread,37,.94,1,4)];
-    const x = Math.min(innerWidth * .16,210);
+    // 短桌面视口上抬扇形辅机，保留手机尺寸并避开底部人物与播放操作。
+    const fanLift = innerHeight <= 780 ? 32 : 0;
+    if (mode === "fan" || mode === "finish") return [personPose(-spread,25-fanLift,.94,1,-4),personPose(0,0,1,1),personPose(spread,37-fanLift,.94,1,4)];
+    const x = Math.min(innerWidth * .13,220);
     let behind=0;
-    return characters.map((_,index) => index === active ? personPose(x,0,1.04,1) : personPose(x+310+(behind++)*190,45+behind*15,.8-behind*.06,.16-behind*.05,3+behind));
+    return characters.map((_,index) => index === active ? personPose(x,0,1,1) : personPose(x+230+(behind++)*160,35+behind*16,.84-behind*.06,1,3+behind));
   }
   function currentState(p) {
     if (p < .14) return {mode:"select",active:0};
@@ -2032,11 +2037,8 @@
   function poseFor(p,state) {
     const anchors=[{at:0,mode:"select",active:0},{at:.10,mode:"select",active:0},{at:.21,mode:"fan",active:0},{at:.27,mode:"fan",active:0},{at:.32,mode:"focus",active:0},{at:.455,mode:"focus",active:0},{at:.50,mode:"focus",active:1},{at:.66,mode:"focus",active:1},{at:.705,mode:"focus",active:2},{at:.87,mode:"focus",active:2},{at:.96,mode:"finish",active:2},{at:1,mode:"finish",active:2}];
     if (narrow.matches) {
-      const previous=p<.14 ? 0 : p<.27 ? 0 : Math.max(0,state.active-1);
-      const from=poses(state.mode,previous),to=poses(state.mode,state.active);
-      const at=state.active===0 ? 0 : .27+state.active*.61/3;
-      const t=smooth((p-at)/.045);
-      return from.map((pose,index)=>Object.fromEntries(Object.keys(pose).map(key=>[key,mix(pose[key],to[index][key],t)])));
+      // 窄屏只显示当前人物，切换时保留一套清晰文字。
+      return poses(state.mode,state.active);
     }
     const end=anchors.findIndex(anchor=>anchor.at>=p);
     const a=anchors[Math.max(0,end-1)],b=anchors[Math.max(0,end)];
@@ -2044,7 +2046,11 @@
     const from=poses(a.mode,a.active),to=poses(b.mode,b.active);
     return from.map((pose,index)=>Object.fromEntries(Object.keys(pose).map(key=>[key,mix(pose[key],to[index][key],t)])));
   }
-  function isPlaying() { return !staticMode && !paused && !document.hidden && inView && currentState(progress).mode !== "finish"; }
+  function isPlaying() { return autoplay && !staticMode && !document.hidden && inView && currentState(progress).mode !== "finish"; }
+  function updatePlayback() {
+    playback.setAttribute("aria-pressed",String(autoplay));
+    playback.innerHTML=autoplay ? '暂停播放 <span aria-hidden="true">Ⅱ</span>' : '自动播放片段 <span aria-hidden="true">▷</span>';
+  }
   function clearTimer() { clearTimeout(timer); timer = 0; }
   function queueFrame() {
     clearTimer();
@@ -2062,7 +2068,11 @@
   function applyProgress() {
     pending=0;
     if (staticMode) return;
-    progress=clamp((scrollY-start)/travel);
+    const nextProgress=clamp((scrollY-start)/travel);
+    if (autoplay && Math.abs(nextProgress-progress)>.002) {
+      autoplay=false;clearTimer();updatePlayback();
+    }
+    progress=nextProgress;
     const state=currentState(progress),pose=poseFor(progress,state);
     const nextKey = `${state.mode}-${state.active}`;
     const entered = nextKey !== sceneKey;
@@ -2072,7 +2082,14 @@
       autoFrame = state.mode === "select" ? 0 : state.mode === "finish" ? 4 : 2;
       pickedPerson = 0;
     }
+    if (!autoplay) {
+      const part=clamp(((progress-.27)/.61*3)-state.active);
+      autoFrame=state.mode==="select" ? 0 : state.mode==="finish" ? 4 : state.mode==="fan" ? 2 : 2+Math.min(2,Math.floor(part*3));
+      pickedPerson=Math.min(2,Math.floor(progress/.14*3));
+    }
     story.dataset.scene=state.mode==="focus" ? characters[state.active].id : state.mode;
+    // 三机移向首个人物的过程中仍保留紧凑标题，避免文字先于手机位置切换。
+    story.dataset.headingLayout=state.mode==="fan" || state.mode==="finish" || state.mode==="focus" && progress<.32 ? "compact" : "full";
     story.dataset.playing=String(isPlaying());
     story.style.setProperty("--story-p",String(progress));
     title.textContent=state.mode==="select" ? "先选一个人。" : state.mode==="fan" || state.mode==="finish" ? "三个人，三种回应。" : titles[state.active];
@@ -2083,7 +2100,9 @@
       phone.style.setProperty("--phone-x",`${p.x.toFixed(2)}px`);phone.style.setProperty("--phone-y",`${p.y.toFixed(2)}px`);
       phone.style.setProperty("--phone-scale",p.scale.toFixed(4));phone.style.setProperty("--phone-opacity",p.opacity.toFixed(4));phone.style.setProperty("--phone-angle",`${p.angle.toFixed(2)}deg`);
       phone.style.zIndex=String(index===state.active ? 4 : 2-index);
-      phone.setAttribute("aria-hidden",String(p.opacity < .05 || (narrow.matches && index!==state.active)));
+      const hidden = p.opacity < .05 || (narrow.matches && index!==state.active);
+      phone.setAttribute("aria-hidden",String(hidden));
+      phone.inert = hidden;
     });
     const person=characters[state.active],frame=person.frames[autoFrame];
     const quoteKey=`${person.id}-${autoFrame}`;
@@ -2094,34 +2113,40 @@
       portrait.src=person.portrait;
       quote.parentElement.dataset.side=frame.view.item?.truth || state.active===1 && autoFrame===4 ? "detail" : frame.messages.at(-1)?.side || "ai";
       portrait.hidden=quote.parentElement.dataset.side!=="ai";
+      focusChoices.innerHTML=frame.choices.map(choice=>`<span${choice.selected ? ' class="is-selected"' : ''}>${escape(choice.label)}${choice.selected ? ' ✓' : ''}</span>`).join("");
     }
     const quoteIn=state.mode==="focus" ? smooth((progress-.27)/.045)*(1-smooth((progress-.855)/.025)) : 0;
     story.style.setProperty("--quote-opacity",quoteIn.toFixed(3));story.style.setProperty("--quote-y",`${(1-quoteIn)*12}px`);
-    caption.textContent=state.mode==="select" ? "三位交易对手，自己选择" : state.mode==="fan" ? "同一场买卖，不同的回应" : state.mode==="finish" ? "林谙 · 程野 · 许默" : frame.caption;
+    caption.textContent=state.mode==="select" ? "三位交易对手，自己选择" : state.mode==="fan" ? "向下滚动，查看三段对话" : state.mode==="finish" ? "继续向下，看看设计背后的问题" : `${person.name} · ${frame.caption}`;
     jumps.forEach((button,index)=>{if(index===state.active && state.mode!=="select")button.setAttribute("aria-current","step");else button.removeAttribute("aria-current");});
     if (entered) queueFrame();
   }
   function schedule() { if(!pending && !staticMode && !document.hidden)pending=requestAnimationFrame(applyProgress); }
-  function measure() { const rect=story.getBoundingClientRect();start=scrollY+rect.top;travel=Math.max(1,story.offsetHeight-innerHeight);schedule(); }
+  function measure() {
+    const rect = story.getBoundingClientRect();
+    const navigationHeight = document.querySelector('[data-home-navigation]')?.offsetHeight || 0;
+    start = scrollY + rect.top - navigationHeight;
+    travel = Math.max(1, story.offsetHeight - (innerHeight - navigationHeight));
+    schedule();
+  }
   function syncMode() {
     staticMode=reduced.matches || short.matches || document.documentElement.classList.contains("visual-paused") || !CSS.supports("position","sticky") || !("IntersectionObserver" in window);
     story.classList.toggle("is-static",staticMode);
     clearTimer();sceneKey="";
     cancelAnimationFrame(pending);pending=0;
     if(staticMode){
+      delete story.dataset.headingLayout;
       story.dataset.scene="static";title.textContent="三个人，三种回应。";
-      phones.forEach((phone,index)=>{phone.element.removeAttribute("aria-hidden");phone.element.style.removeProperty("--message-opacity");phone.element.style.removeProperty("--message-lift");render(index,manual[index]);});
+      phones.forEach((phone,index)=>{phone.element.inert=false;phone.element.removeAttribute("aria-hidden");phone.element.style.removeProperty("--message-opacity");phone.element.style.removeProperty("--message-lift");render(index,manual[index]);});
     }
     measure();
   }
   playback.addEventListener("click",()=>{
-    paused=!paused;
-    playback.setAttribute("aria-pressed",String(paused));
-    playback.innerHTML=paused ? '播放演示 <span aria-hidden="true">▷</span>' : '暂停演示 <span aria-hidden="true">Ⅱ</span>';
-    story.classList.toggle("is-demo-paused",paused);
+    autoplay=!autoplay;
+    updatePlayback();
     story.dataset.playing=String(isPlaying());
-    if(paused)clearTimer();else queueFrame();
-    window.uiSiteAudio?.play(paused ? "pause" : "tick", { scope: "showcase-control" });
+    if(autoplay)queueFrame();else clearTimer();
+    window.uiSiteAudio?.play(autoplay ? "tick" : "pause", { scope: "showcase-control" });
   });
   phones.forEach((phone,index)=>{
     // 仅用户切换实际步骤时发声，自动换帧与无效的边界点击保持静音。
@@ -2346,4 +2371,358 @@
       button.disabled = false;
     }
   });
+})();
+
+;
+(() => {
+  'use strict';
+  const dialog = document.querySelector('#merchDialog');
+  if (!dialog) return;
+  const preview = dialog.querySelector('img');
+  const title = dialog.querySelector('[data-preview-title]');
+  let opener;
+
+  document.querySelectorAll('[data-merch-section]').forEach(section => {
+    const image = section.querySelector('[data-merch-image]');
+    const buttons = section.querySelectorAll('[data-merch-view]');
+    const flip = section.querySelector('.merch-flipper');
+    const status = section.querySelector('[role="status"]');
+    const posters = [...section.querySelectorAll('[data-merch-poster]')];
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      if (posters.length) {
+        posters.forEach(poster => {
+          const selected = poster.dataset.merchPoster === button.dataset.merchView;
+          poster.classList.toggle('is-selected', selected);
+          poster.setAttribute('aria-pressed', String(selected));
+        });
+      } else if (section.id === 'merch-fold') {
+        section.classList.toggle('is-detail', button.dataset.merchView === 'detail');
+      } else if (flip) {
+        const back = button.dataset.merchView === 'back';
+        flip.classList.toggle('is-flipped', back);
+        flip.querySelector('.merch-face--front').setAttribute('aria-hidden', String(back));
+        flip.querySelector('.merch-face--back').setAttribute('aria-hidden', String(!back));
+      } else {
+        image.src = button.dataset.src;
+        image.alt = button.dataset.alt;
+        image.classList.toggle('is-cover', button.dataset.merchView === 'cover');
+      }
+      status.textContent = `正在展示${button.textContent.trim()}`;
+    }));
+    posters.forEach(poster => poster.addEventListener('click', () => {
+      section.querySelector(`[data-merch-view="${poster.dataset.merchPoster}"]`).click();
+    }));
+    section.querySelector('[data-merch-enlarge]').addEventListener('click', event => {
+      const shown = posters.length ? section.querySelector('.poster-panel.is-selected img') : flip?.classList.contains('is-flipped')
+        ? flip.querySelector('.merch-face--back img') : image;
+      preview.src = shown.src;
+      preview.alt = shown.alt;
+      title.textContent = section.querySelector('h2').textContent;
+      opener = event.currentTarget;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('[data-close-preview]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener?.focus());
+})();
+
+;
+(() => {
+  'use strict';
+  const gallery = document.getElementById('collectionWearTrack');
+  if (!gallery) return;
+  const previous = document.querySelector('[data-collection-previous]');
+  const next = document.querySelector('[data-collection-next]');
+  previous.hidden = false;
+  next.hidden = false;
+  const items = [...gallery.querySelectorAll('.collection-item')];
+  const links = [...document.querySelectorAll('[data-collection-target]')];
+  const status = document.querySelector('[data-collection-status]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  let scheduled = false;
+  const behavior = () => reduced.matches || document.documentElement.classList.contains('visual-paused') ? 'instant' : 'smooth';
+
+  function updateControls() {
+    scheduled = false;
+    const left = gallery.getBoundingClientRect().left;
+    const padding = parseFloat(getComputedStyle(gallery).paddingLeft);
+    const distances = items.map(item => Math.abs(item.getBoundingClientRect().left - left - padding));
+    previous.disabled = gallery.scrollLeft <= 2;
+    next.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2;
+    // 末项无法继续左对齐，滚到尽头时按实际末项同步导航与读屏状态。
+    active = next.disabled ? items.length - 1 : distances.indexOf(Math.min(...distances));
+    if (previous.disabled) active = 0;
+    links.forEach((link, index) => link.setAttribute('aria-current', String(index === active)));
+    const description = `正在展示${items[active].querySelector('h3').firstChild.textContent.trim()}`;
+    if (status.textContent !== description) status.textContent = description;
+  }
+
+  function showItem(index) {
+    const item = items[Math.max(0, Math.min(index, items.length - 1))];
+    const padding = parseFloat(getComputedStyle(gallery).paddingLeft);
+    const distance = item.getBoundingClientRect().left - gallery.getBoundingClientRect().left - padding;
+    gallery.scrollTo({ left: gallery.scrollLeft + distance, behavior: behavior() });
+  }
+  previous.addEventListener('click', () => showItem(active - 1));
+  next.addEventListener('click', () => showItem(active + 1));
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    event.preventDefault();
+    showItem(index);
+  }));
+  gallery.addEventListener('keydown', event => {
+    // 子项按钮继续使用原生空格与回车，方向键只控制当前画廊。
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    if (event.key === 'Home') showItem(0);
+    else if (event.key === 'End') showItem(items.length - 1);
+    else showItem(active + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  gallery.addEventListener('scroll', () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateControls);
+    }
+  }, { passive: true });
+  new ResizeObserver(updateControls).observe(gallery);
+  updateControls();
+
+  const dialog = document.getElementById('collectionDialog');
+  const picture = dialog.querySelector('img');
+  const title = dialog.querySelector('[data-collection-dialog-title]');
+  let opener;
+  document.querySelectorAll('[data-collection-preview]').forEach(control => {
+    control.setAttribute('aria-haspopup', 'dialog');
+    control.addEventListener('click', event => {
+      // 保留链接的新标签页与下载手势，普通点击再增强为站内预览。
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = control.querySelector('img');
+      picture.src = control.href || image.currentSrc || image.src;
+      picture.alt = image.alt;
+      title.textContent = control.dataset.collectionPreview;
+      opener = control;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('[data-collection-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+})();
+
+;
+(() => {
+  'use strict';
+  if (document.body.dataset.page !== 'home') return;
+  const header = document.querySelector('[data-home-navigation]');
+  const menu = header?.querySelector('.home-nav-dropdown');
+  if (!header || !menu) return;
+  const trigger = menu.querySelector('summary');
+  const panel = menu.querySelector('.home-nav-panel');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let closeTimer = 0;
+  let pointerFocus = false;
+  let restoringFocus = false;
+  let expanded = menu.open;
+  let openedBy = expanded ? 'click' : '';
+  menu.classList.add('is-enhanced');
+  panel.inert = !expanded;
+  trigger.setAttribute('aria-expanded', String(expanded));
+  menu.classList.toggle('is-open', expanded);
+
+  function openMenu(source = 'focus') {
+    clearTimeout(closeTimer);
+    if (expanded) return;
+    expanded = true;
+    openedBy = source;
+    menu.open = true;
+    panel.inert = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    // 让原生 details 先进入布局，再从当前透明度连续展开。
+    panel.getBoundingClientRect();
+    menu.classList.add('is-open');
+  }
+
+  function closeMenu(restore = false) {
+    clearTimeout(closeTimer);
+    expanded = false;
+    openedBy = '';
+    menu.classList.remove('is-open');
+    panel.inert = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restore) {
+      restoringFocus = true;
+      trigger.focus({ preventScroll: true });
+      restoringFocus = false;
+    }
+    const immediate = reduced.matches || document.documentElement.classList.contains('visual-paused');
+    closeTimer = setTimeout(() => { if (!expanded) menu.open = false; }, immediate ? 0 : 200);
+  }
+
+  trigger.addEventListener('pointerdown', () => { pointerFocus = true; });
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    pointerFocus = false;
+    // 鼠标移入已经展开时，首次点击保留面板，避免悬停和点击相互抵消。
+    if (expanded && openedBy === 'hover') openedBy = 'click';
+    else if (expanded) closeMenu();
+    else openMenu('click');
+  });
+  trigger.addEventListener('pointercancel', () => { pointerFocus = false; });
+  menu.addEventListener('pointerenter', () => { if (hover.matches) openMenu('hover'); });
+  menu.addEventListener('pointerleave', () => {
+    if (!hover.matches || menu.contains(document.activeElement)) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => closeMenu(), 120);
+  });
+  menu.addEventListener('focusin', () => {
+    if (!pointerFocus && !restoringFocus) openMenu();
+  });
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget)) closeMenu();
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu(true);
+    }
+    if (event.key === 'ArrowDown' && event.target === trigger) {
+      event.preventDefault();
+      openMenu();
+      // 手机专用链接在桌面隐藏，键盘必须跳到当前版式中可见的第一项。
+      [...panel.querySelectorAll('a')].find(link => link.getClientRects().length)?.focus();
+    }
+  });
+  panel.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(true); });
+  document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) closeMenu(); });
+
+  // 导航表面只在阈值变化时更新；连续滚动不触发布局重算。
+  let scrolled = false;
+  function updateHeader() {
+    const next = scrollY > 24;
+    if (next === scrolled) return;
+    scrolled = next;
+    header.classList.toggle('is-scrolled', next);
+  }
+  addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+})();
+
+;
+(() => {
+  'use strict';
+  if (document.body.dataset.page !== 'home' || !('IntersectionObserver' in window)) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const body = document.body;
+  const reveals = [...document.querySelectorAll('.evidence-header, .card-back-study, .letter-intro')];
+  const parallax = [...document.querySelectorAll('[data-parallax]')];
+  const masks = [...document.querySelectorAll('[data-collection-mask]')];
+  const marquee = document.querySelector('.brand-marquee');
+  const marqueeToggle = document.getElementById('marqueeToggle');
+  const active = new Set();
+  let stopped;
+  let pending = 0;
+  let marqueePaused = false;
+  const clamp = value => Math.max(0, Math.min(1, value));
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -5% 0px', threshold: 0.1 });
+  reveals.forEach(element => {
+    element.classList.add('motion-reveal');
+    // 初始屏与直接分享的锚点立即可见，避免加载后再次退回隐藏状态。
+    const bounds = element.getBoundingClientRect();
+    if (bounds.top < innerHeight && bounds.bottom > 0) element.classList.add('is-visible');
+    else revealObserver.observe(element);
+  });
+
+  function paint() {
+    pending = 0;
+    if (stopped || document.hidden) return;
+    const viewport = innerHeight;
+    active.forEach(element => {
+      const rect = element.hasAttribute('data-parallax') ? element.parentElement.getBoundingClientRect() : element.getBoundingClientRect();
+      if (element.hasAttribute('data-parallax')) {
+        const offset = clamp((viewport - rect.top) / (viewport + rect.height)) * 2 - 1;
+        element.style.setProperty('--parallax-y', `${(offset * Number(element.dataset.parallax)).toFixed(2)}px`);
+      }
+      if (element.hasAttribute('data-collection-mask')) {
+        const progress = clamp((viewport * .9 - rect.top) / (viewport * .55));
+        const inset = element.dataset.maskUnlocked ? 0 : 12 * (1 - progress);
+        element.style.setProperty('--mask-inset', `${inset.toFixed(2)}%`);
+      }
+    });
+  }
+  function schedule() {
+    if (!pending && !stopped && !document.hidden) pending = requestAnimationFrame(paint);
+  }
+  const sceneObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.target === marquee) marquee.classList.toggle('is-in-view', entry.isIntersecting);
+      else if (entry.isIntersecting) active.add(entry.target);
+      else active.delete(entry.target);
+    });
+    schedule();
+  }, { rootMargin: '15% 0px' });
+  [...parallax, ...masks].forEach(element => sceneObserver.observe(element));
+  if (marquee) sceneObserver.observe(marquee);
+
+  function syncMarquee() {
+    marquee?.classList.toggle('is-paused', marqueePaused || document.hidden);
+    if (!marqueeToggle) return;
+    marqueeToggle.hidden = false;
+    marqueeToggle.disabled = stopped;
+    marqueeToggle.setAttribute('aria-pressed', String(marqueePaused || stopped));
+    marqueeToggle.textContent = stopped ? '动态已暂停' : marqueePaused ? '播放字带 ▷' : '暂停字带 Ⅱ';
+  }
+  marqueeToggle?.addEventListener('click', () => {
+    marqueePaused = !marqueePaused;
+    syncMarquee();
+  });
+  function syncMotion() {
+    const next = reduced.matches || document.documentElement.classList.contains('visual-paused');
+    if (next === stopped) return;
+    stopped = next;
+    body.classList.toggle('motion-stopped', stopped);
+    if (stopped) {
+      cancelAnimationFrame(pending);
+      pending = 0;
+      reveals.forEach(element => element.classList.add('is-visible'));
+      parallax.forEach(element => element.style.removeProperty('--parallax-y'));
+      masks.forEach(element => element.style.removeProperty('--mask-inset'));
+    } else schedule();
+    syncMarquee();
+  }
+  document.addEventListener('focusin', event => {
+    event.target.closest('.motion-reveal')?.classList.add('is-visible');
+    const mask = event.target.closest('[data-collection-mask]');
+    if (mask) {
+      mask.dataset.maskUnlocked = 'true';
+      mask.style.setProperty('--mask-inset', '0%');
+    }
+  });
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  document.addEventListener('visibilitychange', () => {
+    syncMarquee();
+    if (document.hidden) { cancelAnimationFrame(pending); pending = 0; }
+    else schedule();
+  });
+  new MutationObserver(syncMotion).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  reduced.addEventListener('change', syncMotion);
+  syncMotion();
+  body.classList.add('home-motion-ready');
 })();

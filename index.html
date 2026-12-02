@@ -10,26 +10,49 @@
   <title>信界 / You&I</title>
   <link rel="icon" href="assets/signal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="experience-shell.css">
+  <link rel="stylesheet" href="exhibition-system.css">
   <link rel="stylesheet" href="home-showcase.css">
   <link rel="stylesheet" href="home-evidence.css">
   <link rel="stylesheet" href="home-letter.css">
+  <link rel="stylesheet" href="merch.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="home-navigation.css">
+  <link rel="stylesheet" href="home-motion.css">
+  <link rel="stylesheet" href="home-editorial.css">
   <link rel="stylesheet" href="site-audio.css">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="site-header">
+  <header class="site-header home-navigation" data-home-navigation>
     <a class="site-identity" href="index.html" aria-label="信界首页">信界<span lang="en">You&amp;I</span></a>
-    <nav aria-label="主导航"><a href="index.html" aria-current="page">视觉首页</a><a href="about.html">设计说明 <span aria-hidden="true">↗</span></a></nav>
+    <nav class="home-nav" aria-label="主导航">
+      <a class="home-nav-desktop" href="#game-demo">游戏片段</a>
+      <details class="home-nav-dropdown">
+        <summary aria-controls="homeNavPanel">视觉周边 <span class="home-nav-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="home-nav-panel" id="homeNavPanel">
+          <a class="home-nav-mobile" href="#game-demo">游戏片段 <span aria-hidden="true">↗</span></a>
+          <a href="#merch-posters">海报与纸品 <span aria-hidden="true">↗</span></a>
+          <a href="#collection-packaging">包装礼盒 <span aria-hidden="true">↗</span></a>
+          <a href="#collection-wear">穿着与携带 <span aria-hidden="true">↗</span></a>
+          <a href="#collection-objects">器物与模型 <span aria-hidden="true">↗</span></a>
+          <a href="#designer-letter">设计师来信 <span aria-hidden="true">↗</span></a>
+          <a class="home-nav-mobile" href="about.html">设计说明 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <a class="home-nav-desktop" href="about.html">设计说明</a>
+      <a class="home-nav-play" href="game.html">开始游戏 <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
   <main id="main-content" tabindex="-1">
   <section class="home-hero" aria-label="信界双球主视觉">
   <div class="landing">
-    <div class="landing-title"><h1>信界</h1></div>
+    <div class="landing-title"><h1>信界</h1><p class="hero-wordmark" lang="en">You&amp;I</p></div>
     <div class="relation-scene" data-relation-scene>
       <canvas id="relationCanvas" role="img" aria-label="珊瑚与青灰色的两颗空心线框球，相互靠近、连接，各自旋转。"></canvas>
-      <span class="relation-label relation-you" lang="en" aria-hidden="true">YOU</span>
-      <span class="relation-label relation-i" lang="en" aria-hidden="true">I</span>
+      <span class="relation-label relation-you" data-parallax="20" lang="en" aria-hidden="true">YOU</span>
+      <span class="relation-label relation-i" data-parallax="-16" lang="en" aria-hidden="true">I</span>
     </div>
+    <div class="hero-description"><p>越是靠近，<br>越难看清。</p><span>旧物交换群里的信任游戏</span></div>
     <div class="landing-actions"><a class="action-primary" href="game.html" data-game-entry>开始游戏 <span aria-hidden="true">→</span></a></div>
   </div>
   <div class="site-footer landing-footer"><a class="scroll-invitation" href="#game-demo">向下，看一场交易 <span aria-hidden="true">↓</span></a><div class="motion-controls"><button type="button" id="introReplay">观看开场</button><button type="button" id="motionToggle" aria-pressed="false">暂停动画</button></div></div>
@@ -38,9 +61,9 @@
     <div class="showcase-stage">
       <header class="showcase-heading"><p>旧物交换群 · 私聊</p><h2 id="showcaseTitle">先选一个人。</h2></header>
       <div class="showcase-artifacts" id="showcaseArtifacts" aria-hidden="true"></div>
-      <div class="showcase-quote" aria-hidden="true"><div class="showcase-quote-person"><img id="showcasePortrait" src="assets/opponents-lin.webp" width="44" height="44" alt="" loading="lazy"><span id="showcaseSpeaker"></span></div><blockquote id="showcaseQuote"></blockquote></div>
+      <div class="showcase-quote" aria-hidden="true"><div class="showcase-quote-person"><img id="showcasePortrait" src="assets/opponents-lin.webp" width="44" height="44" alt="" loading="lazy"><span id="showcaseSpeaker"></span></div><blockquote id="showcaseQuote"></blockquote><div class="showcase-focus-choices" id="showcaseFocusChoices"></div></div>
       <div class="showcase-phones" id="phoneDeck"><div class="demo-loading"><p>一场旧物交易，从一句私聊开始。</p></div></div>
-      <footer class="showcase-transport"><nav class="demo-people" aria-label="查看人物演示"><button type="button" data-demo-jump="lin">林谙</button><button type="button" data-demo-jump="cheng">程野</button><button type="button" data-demo-jump="xu">许默</button></nav><p id="showcaseCaption">向下滚动，观看游戏片段</p><button class="showcase-playback" id="showcasePlayback" type="button" aria-pressed="false">暂停演示 <span aria-hidden="true">Ⅱ</span></button><div class="showcase-progress" aria-hidden="true"><span></span></div></footer>
+      <footer class="showcase-transport"><nav class="demo-people" aria-label="查看人物演示"><button type="button" data-demo-jump="lin">林谙</button><button type="button" data-demo-jump="cheng">程野</button><button type="button" data-demo-jump="xu">许默</button></nav><p id="showcaseCaption">滚动，查看对话与选择</p><button class="showcase-playback" id="showcasePlayback" type="button" aria-pressed="false">自动播放片段 <span aria-hidden="true">▷</span></button><div class="showcase-progress" aria-hidden="true"><span></span></div></footer>
     </div>
   </section>
   <section class="real-world" id="real-world" aria-labelledby="evidenceTitle">
@@ -99,8 +122,108 @@
       <details id="evidenceMethod" data-sound-details><summary>数据来源与统计口径 <span aria-hidden="true">＋</span></summary><div class="evidence-method-body"><p>《2025—2026年中国二手电商行业发展状况与消费者行为调研数据》，发布于 <time datetime="2026-05-25">2026 年 5 月 25 日</time>。三张原图均注明：样本量 N=594，调研时间为 2025 年 7 月，本题为多选题。图表来源为艾媒数据中心、草莓派数据调查与计算系统。</p><p>百分比为相应调查题项的受访者占比，不是全国人群发生率，也不是被骗率。各项来自不同问题，不可相加或直接作差。公开页面未说明具体抽样及加权方法，本页保留原报告百分比，不反推人数；图形由《信界》重新设计。</p><a href="https://www.iimedia.cn/c400/111494.html" target="_blank" rel="noopener noreferrer">艾媒咨询原始发布 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a> <a href="https://tech.iimedia.cn/c400/111494.html" target="_blank" rel="noopener noreferrer">官方备用入口 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a></div></details>
     </footer>
   </section>
+  <section class="brand-marquee" aria-labelledby="merchCollectionTitle">
+    <header class="brand-marquee-header"><h2 id="merchCollectionTitle">视觉衍生 · 双球系列</h2><button type="button" id="marqueeToggle" aria-pressed="false" hidden>暂停字带 Ⅱ</button></header>
+    <div class="brand-marquee-track" aria-hidden="true"><div class="brand-marquee-group"><span>YOU<span class="marquee-amp">&amp;</span>I</span><svg viewBox="0 0 180 100" fill="none" aria-hidden="true"><g stroke="#cf876e" transform="translate(60 48) rotate(-18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g><g stroke="#8aa5ab" transform="translate(119 52) rotate(18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g></svg><span class="marquee-title">信界</span><svg viewBox="0 0 180 100" fill="none" aria-hidden="true"><g stroke="#cf876e" transform="translate(60 48) rotate(-18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g><g stroke="#8aa5ab" transform="translate(119 52) rotate(18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g></svg></div><div class="brand-marquee-group" aria-hidden="true"><span>YOU<span class="marquee-amp">&amp;</span>I</span><svg viewBox="0 0 180 100" fill="none" aria-hidden="true"><g stroke="#cf876e" transform="translate(60 48) rotate(-18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g><g stroke="#8aa5ab" transform="translate(119 52) rotate(18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g></svg><span class="marquee-title">信界</span><svg viewBox="0 0 180 100" fill="none" aria-hidden="true"><g stroke="#cf876e" transform="translate(60 48) rotate(-18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g><g stroke="#8aa5ab" transform="translate(119 52) rotate(18)"><circle r="41"/><ellipse rx="15" ry="41"/><ellipse rx="30" ry="41"/><ellipse rx="41" ry="15"/><ellipse rx="41" ry="30"/></g></svg></div></div>
+  </section>
+  <section class="merch-section merch-section--posters" id="merch-posters" data-merch-section aria-labelledby="merchPostersTitle">
+    <header class="merch-heading"><div><p>双球系列海报</p><h2 id="merchPostersTitle">从靠近，<br>到交叠。</h2></div><div class="merch-controls"><div class="merch-options" role="group" aria-label="聚焦海报"><button type="button" data-merch-view="one" aria-pressed="true">靠近</button><button type="button" data-merch-view="two" aria-pressed="false">试探</button><button type="button" data-merch-view="three" aria-pressed="false">交叠</button></div><button class="merch-enlarge" type="button" data-merch-enlarge>放大原稿 ↗</button></div></header>
+    <div class="poster-gallery" data-collection-mask>
+      <button class="poster-panel is-selected" type="button" data-merch-poster="one" aria-label="聚焦靠近海报" aria-pressed="true"><img data-merch-image src="assets/merch/poster-1.webp" width="513" height="777" loading="lazy" decoding="async" alt="靠近主题原海报，陶红与灰蓝双球彼此分离"></button>
+      <button class="poster-panel" type="button" data-merch-poster="two" aria-label="聚焦试探海报" aria-pressed="false"><img src="assets/merch/poster-2.webp" width="549" height="777" loading="lazy" decoding="async" alt="试探主题原海报，双球逐渐接近"></button>
+      <button class="poster-panel" type="button" data-merch-poster="three" aria-label="聚焦交叠海报" aria-pressed="false"><img src="assets/merch/poster-3.webp" width="525" height="777" loading="lazy" decoding="async" alt="交叠主题原海报，双球彼此重叠"></button>
+    </div><p class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <section class="merch-section merch-section--cards" id="merch-cards" data-merch-section aria-labelledby="merchCardsTitle">
+    <header class="merch-heading"><div><p>角色与选择卡组</p><h2 id="merchCardsTitle">把选择，放在手中。</h2></div><span>平面卡组概念设计 · 保留原稿内容</span></header>
+    <div class="card-editorial-grid"><div class="merch-visual"><div class="merch-flipper">
+      <div class="merch-face merch-face--front" aria-hidden="false"><img class="merch-art" data-merch-image src="assets/merch/cards.webp" width="1568" height="1003" loading="lazy" decoding="async" alt="原始信界卡组设计，包含两张交换者概念角色卡、三张选择卡和纸盒"></div>
+      <div class="merch-face merch-face--back" aria-hidden="true"><img class="merch-art" src="assets/merch/card-back.webp" width="660" height="406" loading="lazy" decoding="async" alt="原卡背细节，双球交叠图形与信界标识"></div>
+    </div></div><div class="card-back-study"><p>翻过来，再看一面。</p><img src="assets/merch/card-back.webp" width="660" height="406" loading="lazy" decoding="async" alt="卡背原稿的纸面与双球图形特写"></div></div>
+    <div class="merch-controls"><div class="merch-options" role="group" aria-label="卡组正反面"><button type="button" data-merch-view="front" aria-pressed="true">整套卡组</button><button type="button" data-merch-view="back" aria-pressed="false">翻看卡背</button></div><button class="merch-enlarge" type="button" data-merch-enlarge>放大原稿 ↗</button></div><p class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <section class="merch-section merch-section--fold" id="merch-fold" data-merch-section aria-labelledby="merchFoldTitle">
+    <header class="merch-heading"><div><p>游戏邀请折页</p><h2 id="merchFoldTitle">一份邀请，<br>展开一场对局。</h2></div><div class="merch-controls"><div class="merch-options" role="group" aria-label="折页展示尺度"><button type="button" data-merch-view="open" aria-pressed="true">展开内页</button><button type="button" data-merch-view="detail" aria-pressed="false">折痕细节</button></div><button class="merch-enlarge" type="button" data-merch-enlarge>放大原稿 ↗</button></div></header>
+    <div class="fold-editorial-grid"><figure class="fold-cover-study"><img src="assets/merch/fold-cover.webp" width="352" height="832" loading="lazy" decoding="async" alt="邀请折页原封面"></figure><div class="fold-spread"><img class="merch-art" data-merch-image src="assets/merch/fold.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="完整展开的邀请折页，依次展示收到消息、做出选择、查看结果，保留原有文字及二维码"></div></div><p class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <dialog class="merch-dialog" id="merchDialog" aria-labelledby="merchPreviewTitle"><header><span id="merchPreviewTitle" data-preview-title>周边设计</span><button type="button" data-close-preview aria-label="关闭放大图">关闭 ×</button></header><img alt=""></dialog>
+  <section class="collection-section collection-gift" id="collection-packaging" aria-labelledby="collectionGiftTitle">
+    <header class="collection-heading" data-collection-reveal>
+      <div><p>视觉衍生 · 包装</p><h2 id="collectionGiftTitle">礼盒与包装</h2></div>
+      <span>纸盒、织物与徽章上的双球图形</span>
+    </header>
+    <div class="collection-gift-stage" data-collection-mask>
+      <div class="collection-parallax" data-parallax="28">
+      <a class="collection-image-button" href="assets/merch/v2/gift-box.webp" data-collection-preview="礼盒与包装" aria-label="放大查看礼盒与包装设计">
+          <img src="assets/merch/v2/gift-box.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="暖纸色双球礼盒、陶红内托及配套纸盒，礼盒中陈列T恤、吧唧和折页">
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="collection-section collection-wear" id="collection-wear" aria-labelledby="collectionWearTitle">
+    <header class="collection-heading" data-collection-reveal>
+      <div><p>视觉衍生 · 穿着与携带</p><h2 id="collectionWearTitle">穿上，带走。</h2></div>
+      <div class="collection-gallery-controls" aria-label="浏览穿着与携带周边">
+        <button type="button" hidden data-collection-previous aria-controls="collectionWearTrack" aria-label="查看上一件周边" disabled>←</button>
+        <button type="button" hidden data-collection-next aria-controls="collectionWearTrack" aria-label="查看下一件周边">→</button>
+      </div>
+    </header>
+    <div class="collection-track" id="collectionWearTrack" role="region" aria-label="T恤、帆布袋与吧唧，使用左右方向键浏览" tabindex="0">
+      <article class="collection-item" id="collection-tshirt">
+        <h3>T 恤<span>米白棉织 · 双球背印</span></h3>
+        <a class="collection-image-button" href="assets/merch/v2/tshirt.webp" data-collection-preview="T 恤 · 双球背印" aria-label="放大查看T恤背面印花">
+          <img src="assets/merch/v2/tshirt-portrait.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="米白T恤背面，使用原始模型校正的陶土红与灰青双球印花">
+        </a>
+      </article>
+      <article class="collection-item" id="collection-tote">
+        <h3>帆布袋<span>棉质帆布 · 灰青提带</span></h3>
+        <a class="collection-image-button" href="assets/merch/v2/tote.webp" data-collection-preview="帆布袋" aria-label="放大查看帆布袋设计">
+          <img src="assets/merch/v2/tote-portrait.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="灰青提带的米白帆布袋，正面印有原始双球图形">
+        </a>
+      </article>
+      <article class="collection-item" id="collection-badges">
+        <h3>吧唧套组<span>陶红球 · 灰蓝球 · 双球交叠</span></h3>
+        <a class="collection-image-button" href="assets/merch/v2/badges-detail.webp" data-collection-preview="吧唧套组" aria-label="放大查看三枚吧唧与金属别针背面">
+          <img src="assets/merch/v2/badges-detail.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="三枚使用原始双球图形的吧唧与金属别针背面">
+        </a>
+      </article>
+    </div>
+    <footer class="collection-gallery-footer">
+      <nav class="collection-gallery-links" aria-label="选择周边">
+        <a href="#collection-tshirt" data-collection-target="collection-tshirt" aria-current="true">T 恤</a>
+        <a href="#collection-tote" data-collection-target="collection-tote" aria-current="false">帆布袋</a>
+        <a href="#collection-badges" data-collection-target="collection-badges" aria-current="false">吧唧</a>
+      </nav>
+      <span>横向滑动，查看下一件 →</span>
+    </footer>
+    <p class="sr-only" data-collection-status role="status" aria-live="polite"></p>
+  </section>
+  <section class="collection-section collection-objects" id="collection-objects" aria-labelledby="collectionObjectsTitle">
+    <header class="collection-heading" data-collection-reveal>
+      <div><p>视觉衍生 · 器物与模型</p><h2 id="collectionObjectsTitle">从平面，到立体。</h2></div>
+      <span>杯身环绕图案 · 双球骨架</span>
+    </header>
+    <div class="collection-object-grid">
+      <article class="collection-item" id="collection-mug" data-collection-reveal>
+        <h3>马克杯<span>图案随杯身延展</span></h3>
+        <a class="collection-image-button" href="assets/merch/v2/mug.webp" data-collection-preview="马克杯" aria-label="放大查看马克杯印花与釉面">
+          <img src="assets/merch/v2/mug-detail.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="灰青杯把与内壁的米白马克杯，原始双球线框印花特写">
+        </a>
+      </article>
+      <article class="collection-item" id="collection-model" data-collection-reveal>
+        <h3>双球桌面模型<span>线框球体 · 连接件 · 底座</span></h3>
+        <a class="collection-image-button" href="assets/merch/model.webp" data-collection-preview="双球桌面模型" aria-label="放大查看双球桌面模型">
+          <img src="assets/merch/model.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="陶红与灰蓝立体经纬线双球，通过支杆连接在米白底座上，底座刻有信界标识">
+        </a>
+      </article>
+    </div>
+  </section>
+  <dialog class="collection-dialog" id="collectionDialog" aria-labelledby="collectionDialogTitle">
+    <header><p id="collectionDialogTitle" data-collection-dialog-title>信界周边设计</p><button type="button" data-collection-close aria-label="关闭周边放大图">关闭 ×</button></header>
+    <img alt="">
+  </dialog>
   <section class="designer-letter" id="designer-letter" aria-labelledby="letterTitle">
-    <p class="letter-kicker">设计师来信</p>
+    <div class="letter-intro"><p class="letter-kicker">设计师来信</p><p class="letter-intro-title">给屏幕前的你。</p><p class="letter-intro-author">朱君豪<br>《信界 / You&amp;I》设计者</p></div>
     <details class="letter-envelope" id="letterEnvelope">
       <summary class="envelope-toggle" id="letterEnvelopeToggle" aria-controls="letterPaper">
         <span class="envelope-paper-edge" aria-hidden="true"></span>
@@ -128,7 +251,7 @@
           <figure class="letter-wechat"><img id="letterWechatQr" src="assets/wechat-contact-qr.png" width="717" height="723" alt="朱君豪的微信二维码" loading="lazy" decoding="async"><figcaption><strong>微信扫码添加</strong><span>也可以复制上方微信号</span></figcaption></figure>
           <p class="letter-copy-status" id="letterCopyStatus" role="status" aria-live="polite"></p>
         </div>
-        <button class="letter-bottom-close" type="button" data-close-letter hidden>收好这封信 <span aria-hidden="true">↑</span></button>
+        <div class="letter-end-actions"><a class="action-primary" href="game.html">开始游戏 <span aria-hidden="true">→</span></a><button class="letter-bottom-close" type="button" data-close-letter hidden>收好这封信 <span aria-hidden="true">↑</span></button></div>
       </div>
       </div>
     </details>
@@ -139,7 +262,11 @@
     <div class="intro-overlay-label"><span>信界 / YOU &amp; I</span><span>双向吸引</span></div>
     <button id="introOverlaySkip" type="button">跳过开场</button>
   </div>
-  <script src="site.js?v=4e1f5da0821c9120"></script>
+  <script src="site.js?v=31327787da64c401"></script>
+  
+  
+  
+  
   
   
   

@@ -1722,8 +1722,8 @@ function renderBriefing() {
     .map(([id, text]) => renderPickerEntry(id, text[0], text[1], "trait", selection.trait))
     .join("");
   stageContent.innerHTML = `<div class="launch-screen">
-    <p class="launch-kicker">轮流当卖家 · 最多 ${config.deals} 单 · 余额多者赢</p>
-    <h2>选一位交易对手</h2>
+    <header class="briefing-intro"><h1>选一位<br class="briefing-desktop-break">交易对手</h1>
+    <p class="launch-kicker">轮流当卖家<br>最多 ${config.deals} 单，余额多者赢。</p></header>
     <fieldset class="match-picker"><legend>交易对手</legend>${people}</fieldset>
     <fieldset class="match-picker traits"><legend>你的特质</legend>${habits}</fieldset>
   </div>`;
@@ -2010,7 +2010,7 @@ function renderResult(panel, view) {
   const review = match.getReview();
   const title = { win: "这局，你领先。", loss: "这局，对方领先。", draw: "这局，平手。" };
   const person = window.uiMatchContent.opponents[view.opponent];
-  panel.innerHTML = `<div class="result-screen"><div><p class="launch-kicker">交易结束 / THE REVEAL</p>
+  panel.innerHTML = `<div class="result-screen"><div><p class="launch-kicker">交易结束</p>
     <h2>${title[view.result.outcome]}</h2><div class="match-totals">
     <span>你<strong>${money(view.wallets.player)}</strong></span>
     <span>对方<strong>${money(view.wallets.opponent)}</strong></span>

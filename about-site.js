@@ -1537,7 +1537,7 @@ window.uiStoryDetails = {
     opener?.focus({ preventScroll: true });
   }
   function play(event) {
-    if (active || reduced.matches) return;
+    if (active || reduced.matches || document.documentElement.classList.contains("visual-paused")) return;
     // 结束后回到发起重播的章节，保留阅读位置和分享锚点。
     opener = event.currentTarget;
     window.uiSiteAudio?.cancel("intro"); soundAt = 0;
@@ -1574,9 +1574,11 @@ window.uiStoryDetails = {
     }
   });
   function syncMotionPreference() {
-    if (reduced.matches && active) finish();
-    replayButtons.forEach((button) => { button.disabled = reduced.matches; });
+    const stopped = reduced.matches || document.documentElement.classList.contains("visual-paused");
+    if (stopped && active) finish();
+    replayButtons.forEach((button) => { button.disabled = stopped; });
   }
+  new MutationObserver(syncMotionPreference).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   reduced.addEventListener("change", syncMotionPreference);
   syncMotionPreference();
 })();

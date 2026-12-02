@@ -7,17 +7,20 @@
   <title>设计说明 · 信界 / You&I</title>
   <link rel="icon" href="assets/signal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="experience-shell.css">
+  <link rel="stylesheet" href="exhibition-system.css">
   <link rel="stylesheet" href="detail-explorer.css">
+  <link rel="stylesheet" href="about-editorial.css">
   <link rel="stylesheet" href="site-audio.css">
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="site-header"><a class="site-identity" href="index.html">信界<span lang="en">You&amp;I</span></a><nav aria-label="主导航"><a href="index.html">视觉首页</a><a href="game.html" data-game-entry>开始游戏 <span aria-hidden="true">→</span></a></nav></header>
   <main class="about-layout" id="main-content" tabindex="-1">
-    <aside class="about-sidebar"><p>设计说明</p><nav aria-label="作品资料"><a href="#concept">作品与主题</a><a href="#rules">游戏规则</a><a href="#system">视觉与双球</a><a href="#motion">动态设计</a><a href="#process">制作过程</a><a href="#deliverables">留下反馈</a></nav><a class="back-home" href="index.html">← 返回视觉首页</a></aside>
+    <aside class="about-sidebar"><p>设计说明</p><nav aria-label="作品资料"><a href="#concept">作品与主题</a><a href="#rules">游戏规则</a><a href="#research">信息差</a><a href="#system">视觉与双球</a><a href="#motion">动态设计</a><a href="#process">制作过程</a><a href="#deliverables">留下反馈</a></nav><a class="back-home" href="index.html">← 返回视觉首页</a></aside>
     <div class="about-content">
       <section class="about-intro" id="concept">
         <p class="eyebrow">信界 / You&amp;I</p><h1>从一句话里，<br>判断一个人。</h1>
+        <figure class="about-brand-study" data-relation-scene><canvas id="relationCanvas" role="img" aria-label="陶土红与灰青色的两颗线框球，各自旋转，相互靠近。"></canvas><figcaption>两个主体，各自保留轮廓与转向。</figcaption></figure>
         <p class="about-lead">一款以旧物交易为情境的信任游戏。你与电脑轮流当买家、卖家，在聊天中描述、追问、成交，也可能退出。</p>
         <p>卖家知道物品的真实成色，买家只能先看对方的说法。作品关注的是：信息不完整时，人如何判断对方；界面的颜色、轮廓与节奏，又会怎样影响这个过程。</p>
         <details class="chapter-more"><summary>论文主题与研究问题</summary><div class="chapter-more-body">
@@ -27,21 +30,23 @@
         </div></details>
       </section>
       <section class="about-section" id="rules">
-        <p class="eyebrow">玩法</p><h2>轮流买卖，自己判断。</h2>
-        <ol class="rule-list"><li><strong>卖家给出说法</strong><p>选择一件旧物。你知道真实成色，但可以自己决定如何描述。</p></li><li><strong>买家作出回应</strong><p>成交、要实拍、谈条件，或者不买了。每一种选择都有相应的收支。</p></li><li><strong>结算，交换身份</strong><p>最多 5 单，余额多者赢。一方归零则提前结束；局末可以逐单翻看底牌。</p></li></ol>
+        <header class="about-chapter-heading"><p class="eyebrow">玩法</p><h2>轮流买卖，自己判断。</h2></header>
+        <div class="about-chapter-body"><ol class="rule-list"><li><strong>卖家给出说法</strong><p>选择一件旧物。你知道真实成色，但可以自己决定如何描述。</p></li><li><strong>买家作出回应</strong><p>成交、要实拍、谈条件，或者不买了。每一种选择都有相应的收支。</p></li><li><strong>结算，交换身份</strong><p>最多 5 单，余额多者赢。一方归零则提前结束；局末可以逐单翻看底牌。</p></li></ol>
         <div class="text-links"><button type="button" data-detail="flow-briefing">查看详细规则 ↗</button><a href="game.html" data-game-entry>去玩一局 →</a></div>
         <p class="small-note">所有收支均为游戏货币。游戏中点「?」可随时查看规则，查看时暂停计时。</p>
+        </div>
       </section>
       <section class="about-section" id="research">
-        <p class="eyebrow">信息差</p><h2>同一件物品，两种信息。</h2>
-        <div class="object-study" data-revealed="false">
+        <header class="about-chapter-heading"><p class="eyebrow">信息差</p><h2>同一件物品，两种信息。</h2></header>
+        <div class="about-chapter-body"><div class="object-study" data-revealed="false">
           <figure class="object-illustration" id="cameraStudy"><div class="camera-photos"><img class="camera-photo" id="cameraListing" src="assets/camera-listing.webp" alt="卖家展示的胶片相机整机" loading="lazy"><img class="camera-photo" id="cameraDetail" src="assets/camera-detail.webp" alt="相机边角近照，可见掉漆" loading="lazy" hidden></div><figcaption id="cameraCaption" aria-live="polite">卖家展示 · 整机</figcaption></figure>
           <div class="object-observation"><div><span class="small-note">卖家的说法</span><p>边角没掉漆，<br>快门测光正常。</p></div><div class="object-truth"><span class="small-note">核对结果</span><p id="objectTruth" aria-live="polite">尚未核对 · · ·</p></div><button class="action-secondary object-reveal" type="button" data-object-reveal aria-controls="cameraStudy objectTruth">核对边角 <span aria-hidden="true">↗</span></button></div>
         </div>
+        </div>
       </section>
       <section class="about-section" id="system">
-        <p class="eyebrow">视觉系统</p><h2>两个主体，一段关系。</h2>
-        <p>珊瑚与青灰分别标记双方。空心线框让两颗球既能靠近、连接，也保留各自的轮廓和转向。颜色区分主体，不直接代表可信或欺骗。</p>
+        <header class="about-chapter-heading"><p class="eyebrow">视觉系统</p><h2>两个主体，一段关系。</h2></header>
+        <div class="about-chapter-body"><p>珊瑚与青灰分别标记双方。空心线框让两颗球既能靠近、连接，也保留各自的轮廓和转向。颜色区分主体，不直接代表可信或欺骗。</p>
         <div class="visual-lab" id="visualLab" data-state="neutral">
           <div class="lab-preview" role="img" aria-label="同一段对话的界面实验"><div class="lab-contact"><b>林谙</b><span>关于这台旧相机</span></div><div class="lab-conversation"><p class="lab-bubble">最近搬家，想把这台胶片相机转出去。</p><p class="lab-reply">可以再看看细节吗？</p></div></div>
           <div class="lab-presets" role="group" aria-label="比较两种界面"><button type="button" data-lab-state="neutral" aria-pressed="true">青灰 / 小圆角</button><button type="button" data-lab-state="trust" aria-pressed="false">珊瑚 / 大圆角</button></div>
@@ -49,31 +54,35 @@
           <details class="chapter-more"><summary>调整界面变量</summary><div class="lab-controls"><label for="labTrust">色温与圆角 <output id="labTrustValue">25</output><input id="labTrust" type="range" min="0" max="100" value="25"></label><label for="labDoubt">轮廓张力 <output id="labDoubtValue">20</output><input id="labDoubt" type="range" min="0" max="100" value="20"></label></div></details>
         </div>
         <div class="text-links"><button type="button" data-detail="visual-point">主体 ↗</button><button type="button" data-detail="visual-line">连接 ↗</button><button type="button" data-detail="visual-plane">信息 ↗</button></div>
+        </div>
       </section>
       <section class="about-section" id="motion">
-        <p class="eyebrow">动态设计</p><h2>靠近有过程，停下有回应。</h2>
-        <p>首页与开场共用同一组线框模型。生长、牵引、回弹和收束延续同一条运动路径；暂停或减少动态时，仍保留完整造型与操作。</p>
-        <div hidden><canvas id="relationCanvas" aria-hidden="true" hidden></canvas></div>
+        <header class="about-chapter-heading"><p class="eyebrow">动态设计</p><h2>靠近有过程，停下有回应。</h2></header>
+        <div class="about-chapter-body"><p>首页与开场共用同一组线框模型。生长、牵引、回弹和收束延续同一条运动路径；暂停或减少动态时，仍保留完整造型与操作。</p>
         <div class="motion-workbench"><div class="motion-study"><canvas id="motionStudyCanvas" role="img" aria-label="原始线框双球的局部动作演示"></canvas></div>
           <div class="motion-phases" role="group" aria-label="选择动作"><button type="button" data-motion-phase="growth" aria-pressed="true">生长</button><button type="button" data-motion-phase="anticipation" aria-pressed="false">牵引</button><button type="button" data-motion-phase="rebound" aria-pressed="false">回弹</button><button type="button" data-motion-phase="settle" aria-pressed="false">收束</button></div>
           <div class="motion-transport"><button type="button" id="studyPlayback">重播</button><label for="studyTime" class="sr-only">动作进度</label><input id="studyTime" type="range" min="0" max="2.6" step="0.01" value="2.6"><span id="studyTimeValue">2.60 s</span></div><p id="motionStatus" class="small-note" aria-live="polite">选择动作，或拖动进度查看。</p>
         </div>
         <div class="text-links"><button id="introReplay" type="button">观看完整开场 ↗</button><button id="motionToggle" type="button" aria-pressed="false">暂停动画</button><button type="button" data-detail="animation-principles">动作依据 ↗</button></div>
+        </div>
       </section>
       <section class="about-section" id="process">
-        <p class="eyebrow">制作过程</p><h2>把判断留在操作里。</h2><p>双球中的点、线与面，延续为聊天中的联系人、连接、消息和词条卡。界面围绕当前物品和下一步选择组织，详细规则按需展开。</p>
+        <header class="about-chapter-heading"><p class="eyebrow">制作过程</p><h2>把判断留在操作里。</h2></header>
+        <div class="about-chapter-body"><p>双球中的点、线与面，延续为聊天中的联系人、连接、消息和词条卡。界面围绕当前物品和下一步选择组织，详细规则按需展开。</p>
         <div class="process-gallery"><figure><img src="assets/process-board.webp" width="980" height="653" alt="消息、词条卡与结算界面的方向稿" loading="lazy"><figcaption>消息、选择与结算的设计方向稿</figcaption></figure><figure><img src="assets/process-match.webp" width="601" height="289" alt="卖家能同时看到自己的描述与真实成色" loading="lazy"><figcaption>卖家信息：对外说法与真实成色</figcaption></figure></div>
         <details class="chapter-more"><summary>当前实现与来源说明</summary><div class="chapter-more-body"><p>当前是与电脑对手进行的单人网页原型。已具备对局、费用结算与逐单复盘；真人理解、设备表现和数值平衡仍待验证。</p><p>代码与部分内容由 AI 辅助制作；场景、旧物及人物示意使用 AI 生成。音效来自 Shapeforms Audio Free Sound Effects，字体与素材来源保留在项目资料中。</p><div class="text-links"><button type="button" data-detail="deliverable-scope">原型范围 ↗</button><button type="button" data-detail="course-process">制作记录 ↗</button></div></div></details>
+        </div>
       </section>
       <section class="about-section" id="deliverables">
-        <p class="eyebrow">体验反馈</p><h2>哪次回应，让你改了主意？</h2>
-        <form class="feedback-form" id="storyFeedback">
+        <header class="about-chapter-heading"><p class="eyebrow">体验反馈</p><h2>哪次回应，让你改了主意？</h2></header>
+        <div class="about-chapter-body"><form class="feedback-form" id="storyFeedback">
           <fieldset><legend>看到对方的消息，你的第一反应是？</legend><label><input type="radio" name="impression" value="willing" required>更愿意相信</label><label><input type="radio" name="impression" value="cautious">更谨慎</label><label><input type="radio" name="impression" value="uncertain">说不清</label></fieldset>
           <label for="feedbackComment">补充一个细节（选填）<textarea id="feedbackComment" name="comment" maxlength="280" rows="3" placeholder="哪句话、哪次选择影响了你的判断？"></textarea></label>
           <p class="feedback-notice small-note">反馈保存在当前浏览器，请勿填写个人信息。</p><div class="feedback-submit"><button class="action-primary" type="submit">保存反馈</button><output id="feedbackStatus" aria-live="polite"></output></div>
         </form>
         <p class="remote-records-note small-note" data-records-status role="status"></p>
         <details class="chapter-more"><summary>本机体验记录</summary><div class="chapter-more-body"><div class="evidence-grid"><div><strong id="metricViews">0</strong><span>页面打开</span></div><div><strong id="metricEntry">0</strong><span>进入游戏</span></div><div><strong id="metricCompleted">0</strong><span>完成对局</span></div><div><strong id="metricRate">—</strong><span id="metricRateLabel">尚未开始对局</span></div></div><p id="evidenceStorageNote" class="small-note">统计仅限当前浏览器。</p><div id="feedbackList" class="feedback-list" aria-label="最近的本机反馈"></div><div class="text-links"><button type="button" id="exportEvidence">导出本机记录 ↗</button><button type="button" data-detail="metrics-method">统计口径 ↗</button></div></div></details>
+        </div>
       </section>
       <footer class="about-end"><a class="action-primary" href="game.html" data-game-entry>开始游戏 <span aria-hidden="true">→</span></a><a href="index.html">← 返回视觉首页</a></footer>
     </div>
@@ -81,7 +90,7 @@
   <footer class="site-footer"><span>信界 / You&amp;I · 视觉传达毕业设计</span><a href="#main-content">回到顶部 ↑</a></footer>
   <dialog class="story-detail" id="storyDetail" aria-labelledby="detailTitle" aria-describedby="detailKicker"><div class="detail-shell"><header class="detail-header"><p id="detailKicker"></p><h2 id="detailTitle"></h2><button type="button" data-close-detail aria-label="关闭详情">×</button></header><div id="detailBody" class="detail-body"></div></div></dialog>
   <div class="intro-overlay" id="introOverlay" hidden role="dialog" aria-modal="true" aria-label="双球开场动画"><div class="intro-overlay-label"><span>信界 / YOU &amp; I</span><span>双向吸引</span></div><button id="introPlay" type="button" data-game-entry>开始游戏 →</button><button id="introOverlaySkip" type="button">跳过开场</button></div>
-  <script src="about-site.js?v=7c869a33a6697aa3"></script>
+  <script src="about-site.js?v=33ef27ae9df0d2cc"></script>
   
   
   

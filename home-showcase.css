@@ -5,9 +5,11 @@ body[data-page="home"]{display:block}
 .scroll-invitation{color:var(--ink)}
 .scroll-invitation span{font-size:18px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .scroll-invitation:hover span{transform:translateY(5px)}
-.product-story{position:relative;border-top:1px solid var(--line);scroll-margin-top:0}
+.product-story{--showcase-story-height:460svh;position:relative;border-top:1px solid var(--line);scroll-margin-top:0}
 .showcase-stage{position:relative;min-height:650px;overflow:hidden;overflow:clip;background:#eee7dc}
-.product-story.is-enhanced:not(.is-static){height:460svh}
+.product-story.is-enhanced:not(.is-static){height:var(--showcase-story-height)}
+/* 首次布局预留同一段滚动距离，避免刷新恢复后被初始化高度变化再次推走。 */
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:651px){.product-story:not(.is-static){height:var(--showcase-story-height)}}
 .is-enhanced:not(.is-static) .showcase-stage{position:sticky;top:0;height:100svh;min-height:0}
 .showcase-heading{position:relative;z-index:5;padding:35px 24px 0;text-align:center;pointer-events:none}
 .showcase-heading>p{margin:0 0 10px;color:var(--muted);font-size:11px;letter-spacing:.14em}
@@ -143,7 +145,7 @@ body[data-page="home"]{display:block}
  .scroll-invitation{font-size:10px}.motion-controls{gap:12px}.motion-controls button{font-size:10px}
  .showcase-heading h2{font-size:27px}
  .demo-person-meta strong{font-size:13px}.demo-person-meta span{font-size:9px}
- .product-story.is-enhanced:not(.is-static){height:440svh}
+ .product-story{--showcase-story-height:440svh}
 }
 @media(min-width:901px) and (max-height:780px){
  .demo-phone{top:105px;width:250px}.demo-device{height:480px}.demo-person-meta{margin-bottom:8px}

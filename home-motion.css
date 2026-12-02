@@ -1,0 +1,106 @@
+/* 动效共用一组节奏，正文默认可见，增强脚本就绪后才启用进入效果。 */
+body[data-page="home"] { --motion-ease: cubic-bezier(.2,.7,.2,1); }
+.home-motion-ready .landing-title { animation: home-enter 700ms var(--motion-ease) both; }
+.home-motion-ready .landing-actions { animation: home-enter 700ms 120ms var(--motion-ease) both; }
+.motion-reveal { opacity: 1; transform: none; }
+.home-motion-ready .motion-reveal {
+  transition: opacity 650ms var(--motion-ease), transform 650ms var(--motion-ease);
+}
+.home-motion-ready .motion-reveal:not(.is-visible) { opacity: 0; transform: translateY(22px); }
+[data-parallax] { translate: 0 var(--parallax-y, 0px); }
+.collection-gift-stage { clip-path: inset(0 var(--mask-inset, 0%)); }
+.collection-parallax { padding-block: 28px; }
+.brand-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--shell);
+}
+.brand-marquee-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: clamp(24px, 6vw, 96px);
+  margin-bottom: 24px;
+}
+.brand-marquee h2 { margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .12em; }
+.brand-marquee button {
+  min-height: 44px;
+  padding: 8px 0 8px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--shell);
+  font-size: 11px;
+}
+.brand-marquee button:focus-visible { outline-color: var(--shell); }
+.brand-marquee-track { display: flex; width: max-content; }
+.brand-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding-right: clamp(32px, 5vw, 80px);
+  white-space: nowrap;
+  font: 400 clamp(64px, 12vw, 180px)/1 var(--data-font);
+  letter-spacing: -.07em;
+}
+.brand-marquee-group .marquee-title { font-family: var(--display-font); letter-spacing: .03em; }
+.brand-marquee-group svg { width: clamp(100px, 18vw, 260px); height: auto; flex-shrink: 0; }
+.brand-marquee-group .marquee-amp { color: #cf876e; font-family: Georgia, serif; font-style: italic; }
+.home-motion-ready .brand-marquee-track { animation: brand-marquee 32s linear infinite; animation-play-state: paused; }
+.home-motion-ready .brand-marquee.is-in-view:not(.is-paused) .brand-marquee-track { animation-play-state: running; }
+/* 导航与演示占据各自的空间，手机与选择反馈完整保留在可见区域。 */
+.is-enhanced:not(.is-static) .showcase-stage {
+  top: var(--home-nav-height, 84px);
+  height: calc(100svh - var(--home-nav-height, 84px));
+}
+.product-story:not(.is-static) .demo-phone { top: 120px; width: clamp(252px, calc((100svh - 302px)*.51), 296px); }
+.product-story:not(.is-static) .demo-device { height: min(526px, calc(100svh - 340px)); }
+.home-navigation ~ main :is(.merch-section,.collection-section,.real-world,.designer-letter) {
+  scroll-margin-top: calc(var(--home-nav-height, 84px) + 20px);
+}
+@media (max-width: 900px) {
+  .product-story:not(.is-static) .demo-phone { top: 150px; width: min(276px, calc((100svh - 350px)*.54)); }
+  .product-story:not(.is-static) .demo-device { height: min(510px, calc(100svh - 350px)); }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  .product-story:not(.is-static) .demo-phone { top: 105px; width: 230px; }
+  .product-story:not(.is-static) .demo-device { height: calc(100svh - 300px); }
+}
+@media (max-width: 700px) {
+  .brand-marquee { padding-block: 16px 28px; }
+  .brand-marquee-header { margin-bottom: 16px; }
+  .collection-parallax { padding-block: 16px; }
+}
+.motion-stopped .motion-reveal,
+.visual-paused .motion-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+.motion-stopped [data-parallax], .visual-paused [data-parallax] { translate: none; }
+.motion-stopped .collection-gift-stage, .visual-paused .collection-gift-stage { clip-path: none; }
+.motion-stopped .brand-marquee-track, .visual-paused .brand-marquee-track { animation: none !important; transform: none; }
+.motion-stopped .brand-marquee-group[aria-hidden="true"],
+.visual-paused .brand-marquee-group[aria-hidden="true"] { display: none; }
+.motion-stopped :is(.landing-title,.landing-actions),
+.visual-paused :is(.landing-title,.landing-actions) { animation: none !important; }
+html.visual-paused { scroll-behavior: auto; }
+.visual-paused body[data-page="home"] *,
+.visual-paused body[data-page="home"] *::before,
+.visual-paused body[data-page="home"] *::after { animation: none !important; transition: none !important; }
+@keyframes home-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes brand-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-parallax] { translate: none; }
+  .collection-gift-stage { clip-path: none; }
+  .brand-marquee-track { animation: none !important; }
+  .brand-marquee-group[aria-hidden="true"] { display: none; }
+  .home-motion-ready :is(.landing-title,.landing-actions) { animation: none; }
+}
+@media print {
+  .motion-reveal { opacity: 1 !important; transform: none !important; }
+  [data-parallax] { translate: none; }
+  .collection-gift-stage { clip-path: none; }
+  .brand-marquee-track { animation: none !important; }
+}

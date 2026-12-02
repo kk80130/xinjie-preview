@@ -1,0 +1,148 @@
+/* 桌面对局使用独立的对话栏和操作栏，窄屏回到纵向聊天。 */
+body[data-page="game"] #home #experience {
+  --match-brand: #304f54;
+  --game-coral: #b85b44;
+  --game-blue: #406a74;
+  --match-paper: #faf8f4;
+  --surface: #faf8f4;
+  --surface-strong: #fffdf9;
+  --shell: #eee7dc;
+  --ink: #2d2925;
+  --muted: #756c64;
+  --line: #d9d0c3;
+  --line-strong: #bfb3a3;
+  font-family: var(--body-font);
+}
+body[data-page="game"] #home #experience .primary-action { border-radius: 0; min-height: 52px; font-size: 15px; }
+body[data-page="game"] #home[data-mode="briefing"] #experience { padding: 48px var(--page-gutter); }
+body[data-page="game"] #home[data-mode="briefing"] #experience .chat-stage {
+  width: min(1400px, 100%);
+  height: auto;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-page="game"] #home[data-mode="briefing"] #experience .stage-content { padding: 24px 0; }
+body[data-page="game"] #home[data-mode="briefing"] #experience .launch-screen {
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  column-gap: 24px;
+  row-gap: 40px;
+}
+body[data-page="game"] .briefing-intro { grid-column: 1/5; grid-row: 1/3; padding-right: 32px; }
+body[data-page="game"] .briefing-intro::before { display: block; margin-bottom: 40px; content: "信界 / You&I"; font-size: 14px; }
+body[data-page="game"] .briefing-intro h1 { max-width: 6em; margin: 0 0 32px; font: 400 clamp(36px,4vw,60px)/1.25 var(--display-font); letter-spacing: -.035em; }
+body[data-page="game"] #home #experience .launch-kicker { font-size: 15px; line-height: 1.85; color: var(--muted); }
+body[data-page="game"] #home #experience .launch-kicker::before,
+body[data-page="game"] #home #experience .launch-kicker::after { display: none; }
+body[data-page="game"] #home #experience .launch-screen > .match-picker { grid-column: 5/-1; gap: 16px; }
+body[data-page="game"] #home #experience .match-picker legend { margin-bottom: 18px; font-size: 14px; }
+body[data-page="game"] #home #experience .match-picker button { padding: 12px 12px 20px; border-radius: 0; background: transparent; }
+body[data-page="game"] #home #experience .match-picker [aria-pressed="true"] { border-color: var(--doubt); box-shadow: inset 0 -3px var(--doubt); background: #e4e8e0; }
+body[data-page="game"] #home #experience .opponent-portrait { width: 100%; height: clamp(120px,14vw,205px); margin-bottom: 20px; border-radius: 0; object-fit: cover; object-position: center 32%; }
+body[data-page="game"] #home #experience .match-picker b { font-size: 20px; font-weight: 500; margin-bottom: 10px; }
+body[data-page="game"] #home #experience .match-picker span { font-size: 13px; line-height: 1.75; }
+body[data-page="game"] #home #experience .traits button { text-align: left; padding: 16px; }
+body[data-page="game"] #home #experience .traits b { font-size: 16px; }
+body[data-page="game"] #home #experience .traits span { font-size: 12px; white-space: normal; }
+body[data-page="game"] #home[data-mode="briefing"] #experience .stage-controls { padding: 24px 0 0; margin-left: calc((100% + 24px)/12*4); border-top: 1px solid var(--line-strong); }
+body[data-page="game"] #home[data-mode="briefing"] #experience .primary-action { flex: 0 1 280px; max-width: none; }
+/* 返回保留完整标签，主按钮在窄屏中承担剩余宽度。 */
+body[data-page="game"] #home[data-mode="briefing"] #experience [data-return-home] { flex: 0 0 auto; min-width: 52px; white-space: nowrap; }
+body[data-page="game"] #home[data-mode="playing"] #experience { padding: 32px var(--page-gutter); background: var(--shell); }
+body[data-page="game"] #home[data-mode="playing"] #experience .chat-stage {
+  grid-template-columns: minmax(0,1.3fr) minmax(340px,.8fr);
+  grid-template-rows: auto auto minmax(0,1fr);
+  max-width: 1560px;
+  margin: 0 auto;
+  border-radius: 0;
+  border: 1px solid var(--line-strong);
+}
+body[data-page="game"] #home[data-mode="playing"] #experience .stage-content { grid-column: 1; grid-row: 3; }
+body[data-page="game"] #home[data-mode="playing"] #experience .stage-controls { grid-column: 2; grid-row: 3; padding: clamp(24px,3vw,48px); border-top: 0; border-left: 1px solid var(--line); background: #f0e9de; gap: 20px; }
+body[data-page="game"] #home #experience .chat-header { min-height: 76px; padding-inline: 28px; }
+body[data-page="game"] #home #experience .match-scoreboard { min-height: 46px; padding-inline: 28px; font-size: 12px; }
+body[data-page="game"] #home #experience .match-scoreboard b { font-size: 16px; }
+body[data-page="game"] #home #experience .message-list { padding: 32px; gap: 18px; }
+body[data-page="game"] #home #experience .message-bubble { font-size: 16px; line-height: 1.8; padding: 14px 18px; max-width: min(86%,520px); }
+body[data-page="game"] #home #experience .deal-panel { padding: 0 32px 32px; }
+body[data-page="game"] #home #experience .match-object { padding: 24px; }
+body[data-page="game"] #home #experience .match-object h3 { font-size: 26px; font-weight: 500; }
+body[data-page="game"] #home #experience .match-object p { font-size: 15px; line-height: 1.8; }
+body[data-page="game"] #home #experience .match-actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+body[data-page="game"] #home #experience .match-actions button { min-height: 68px; font-size: 15px; }
+body[data-page="game"] #home #experience .match-actions button small { font-size: 12px; margin-top: 6px; }
+body[data-page="game"] #home #experience .object-hand { gap: 8px; }
+body[data-page="game"] #home #experience .object-hand button { display: flex; flex-direction: column; align-items: start; gap: 12px; padding: 12px 10px; }
+body[data-page="game"] #home #experience .object-hand b { font-size: 14px; }
+body[data-page="game"] #home #experience .object-hand small { font-size: 12px; }
+body[data-page="game"] #home #experience .claim-picker button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 96px; padding-inline: 10px; }
+body[data-page="game"] #home #experience .claim-picker b { font-size: 13px; white-space: normal; }
+body[data-page="game"] #home #experience .claim-price { font-size: 11px; }
+body[data-page="game"] #home #experience .control-title { font-size: 15px; }
+body[data-page="game"] #home #experience .response-clock { font-size: 13px; }
+body[data-page="game"] #home #experience .match-wait { font-size: 15px; line-height: 1.8; }
+body[data-page="game"] #home[data-mode="playing"] #experience .chat-stage[data-phase="finished"] { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0,1fr) auto; }
+body[data-page="game"] #home[data-mode="playing"] #experience .chat-stage[data-phase="finished"] .stage-content { grid-column: 1; grid-row: 3; }
+body[data-page="game"] #home[data-mode="playing"] #experience .chat-stage[data-phase="finished"] .stage-controls { grid-column: 1; grid-row: 4; margin: 0; padding: 20px 32px; border-top: 1px solid var(--line); border-left: 0; }
+body[data-page="game"] #home #experience .result-screen { max-width: 1180px; margin-inline: auto; }
+@media (max-width: 1000px) {
+  body[data-page="game"] .briefing-desktop-break { display: none; }
+  body[data-page="game"] #home[data-mode="briefing"] #experience { padding: 32px; }
+  body[data-page="game"] #home[data-mode="briefing"] #experience .launch-screen { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  body[data-page="game"] .briefing-intro { grid-column: auto; grid-row: auto; padding-right: 0; }
+  body[data-page="game"] .briefing-intro::before { margin-bottom: 20px; }
+  body[data-page="game"] .briefing-intro h1 { max-width: none; margin-bottom: 16px; font-size: 40px; }
+  body[data-page="game"] #home #experience .launch-kicker br { display: none; }
+  body[data-page="game"] #home #experience .launch-screen > .match-picker { grid-column: auto; }
+  body[data-page="game"] #home[data-mode="briefing"] #experience .stage-controls { margin-left: 0; }
+  body[data-page="game"] #home #experience .opponent-portrait { height: 160px; }
+  body[data-page="game"] #home[data-mode="playing"] #experience { padding: 0; }
+  body[data-page="game"] #home[data-mode="playing"] #experience .chat-stage { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0,1fr) auto; border: 0; }
+  body[data-page="game"] #home[data-mode="playing"] #experience .stage-content { grid-column: 1; grid-row: 3; }
+  body[data-page="game"] #home[data-mode="playing"] #experience .stage-controls { grid-column: 1; grid-row: 4; border-left: 0; border-top: 1px solid var(--line); padding: 20px 24px max(20px,env(safe-area-inset-bottom)); gap: 12px; }
+  body[data-page="game"] #home #experience .match-actions { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body[data-page="game"] #home #experience .match-actions button { min-height: 58px; font-size: 14px; }
+  body[data-page="game"] #home #experience .object-hand button { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  body[data-page="game"] #home #experience .claim-picker button { min-height: 72px; }
+}
+@media (max-width: 600px) {
+  body[data-page="game"] #home[data-mode="briefing"] #experience { padding: 0 24px 20px; }
+  body[data-page="game"] #home[data-mode="briefing"] #experience .stage-content { padding-top: 28px; }
+  body[data-page="game"] .briefing-intro h1 { font-size: 34px; }
+  body[data-page="game"] #home #experience .launch-kicker { font-size: 13px; }
+  body[data-page="game"] #home #experience .launch-screen > .match-picker { gap: 8px; }
+  body[data-page="game"] #home #experience .match-picker button { padding: 7px 7px 12px; }
+  body[data-page="game"] #home #experience .opponent-portrait { height: 110px; margin-bottom: 12px; }
+  body[data-page="game"] #home #experience .match-picker b { font-size: 17px; margin-bottom: 8px; }
+  body[data-page="game"] #home #experience .match-picker span { font-size: 11px; line-height: 1.7; }
+  body[data-page="game"] #home #experience .traits button { padding: 12px 6px; }
+  body[data-page="game"] #home #experience .traits b { font-size: 14px; }
+  body[data-page="game"] #home #experience .traits span { font-size: 10px; }
+  body[data-page="game"] #home[data-mode="briefing"] #experience .stage-controls { padding: 18px 0 0; }
+  body[data-page="game"] #home #experience .chat-header { min-height: 64px; padding: 10px 16px; }
+  body[data-page="game"] #home #experience .match-scoreboard { min-height: 36px; padding: 8px 16px; font-size: 10px; }
+  body[data-page="game"] #home #experience .match-scoreboard b { font-size: 13px; }
+  body[data-page="game"] #home #experience .message-list { padding: 16px; gap: 12px; }
+  body[data-page="game"] #home #experience .message-bubble { font-size: 14px; line-height: 1.65; padding: 10px 12px; }
+  body[data-page="game"] #home #experience .deal-panel { padding: 0 16px 16px; }
+  body[data-page="game"] #home #experience .match-object { padding: 14px; gap: 12px; }
+  body[data-page="game"] #home #experience .match-object h3 { font-size: 21px; }
+  body[data-page="game"] #home #experience .match-object p { font-size: 13px; line-height: 1.6; }
+  body[data-page="game"] #home[data-mode="playing"] #experience .stage-controls { padding: 12px 16px max(12px,env(safe-area-inset-bottom)); gap: 10px; }
+  body[data-page="game"] #home #experience .match-actions { gap: 6px; }
+  body[data-page="game"] #home #experience .match-actions button { padding-inline: 6px; min-height: 56px; font-size: 13px; }
+  body[data-page="game"] #home #experience .match-actions button small { font-size: 10px; }
+  body[data-page="game"] #home #experience .object-hand button { flex-direction: column; align-items: start; gap: 6px; padding: 10px 8px; }
+  body[data-page="game"] #home #experience .object-hand b { font-size: 12px; }
+  body[data-page="game"] #home #experience .object-hand small { font-size: 10px; }
+  body[data-page="game"] #home #experience .claim-picker button { min-height: 68px; padding: 8px; }
+  body[data-page="game"] #home #experience .claim-picker b { font-size: 11px; }
+  body[data-page="game"] #home #experience .claim-price { font-size: 10px; }
+}
+@media (max-height: 650px) {
+  body[data-page="game"] #home[data-mode="briefing"] #experience { padding-block: 16px; }
+  body[data-page="game"] #home[data-mode="briefing"] #experience .launch-screen { row-gap: 16px; }
+  body[data-page="game"] #home #experience .opponent-portrait { height: 84px; margin-bottom: 10px; }
+}
